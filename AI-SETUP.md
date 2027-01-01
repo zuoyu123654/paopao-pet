@@ -394,6 +394,7 @@ python -c "import getpass,keyring; keyring.set_password('dsh-pet-standalone','tt
 先用 `/status` 或 `config.json` 看状态。默认档案不是“全部关闭”：桌宠侧悬停快捷条、直播采集窗、主动识屏关；
 网关侧 `voice.enabled`（麦克风）、`host.enabled`（直播助手）、`vision.enabled`（专用识图）和
 `selfplay.enabled`（她自己玩）关；其余按当前开。下表是各开关打开后的作用；改默认前先确认依赖、账号和费用。
+桌宠右键菜单里的「**网关设置**」（以及桌宠自己的托盘）也能切换观看模式、手动锁、语音、直播助手和直播设置，和网关托盘的入口等价。
 
 | 开关 | 打开后 | 还需要什么 / 提醒 |
 | --- | --- | --- |
@@ -462,6 +463,7 @@ python .\memory\feature_audit.py
 cd gateway
 python .\tests\test_default_profile.py  # 当前默认档案 + 六种语音名
 python .\tests\test_tts_custom.py       # 自定义语音 API 的离线契约
+python .\tests\test_gateway_settings_menu.py  # 桌宠右键「网关设置」的离线契约（Qt 离屏）
 Invoke-WebRequest http://127.0.0.1:9888/health -UseBasicParsing
 Invoke-WebRequest http://127.0.0.1:9888/doctor -UseBasicParsing
 ```

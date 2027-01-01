@@ -7,6 +7,7 @@
 > 按作者当前：TTS 开着（`gpt-sovits`）；`voice.enabled`（麦克风）、`host.enabled`（直播助手）、
 > `vision.enabled`、`selfplay.enabled` 关；其他现有模块开。要换语音引擎先让用户在六种
 > （edge / sapi / doubao / mimo / gpt-sovits / custom）里选。本文件偏模块说明，默认值以 `AI-SETUP.md` 和模板为准。
+> 桌宠的右键菜单现在也有「网关设置」子菜单，观看模式、手动锁、语音、直播助手和直播设置都能直接切，行为跟网关托盘一致。
 
 > 她和老大之间的那条通道。
 > 给闭源的桌面桌宠「泡泡」装上自己的声音、眼睛和记性：本地跑，`127.0.0.1:9888`，OpenAI 兼容。

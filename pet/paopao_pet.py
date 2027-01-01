@@ -9942,6 +9942,10 @@ class Pet(QWidget):
         ex_act.setChecked(bool(getattr(self, "_exercise", False)))
         ex_act.toggled.connect(lambda on: self._set_exercise(bool(on), reason="menu"))
         menu._ex_act = ex_act
+        # 2027-01-01 老大：右键也能开网关设置，不用去系统托盘找。
+        # 与网关托盘里的设置共用同一套 HTTP API；详细项在 gateway_settings_menu.py。
+        from gateway_settings_menu import add_gateway_settings_menu
+        add_gateway_settings_menu(menu)
         hb_act = menu.addAction("悬停快捷条")
         hb_act.setCheckable(True)
         hb_act.setChecked(bool(getattr(self, "_hover_enabled", False)))
