@@ -140,8 +140,8 @@ class SelfPlay(threading.Thread):
         self.todos = TODO_BOOK.TodoBook(self.home, self.state_dir)
         self.todo_id = 0          # 当前从房间待办里领的那条（0=没有）
         self._room_conf = rconf
-        self.room_enabled = bool(rconf.get("enabled", False))
-        self.room_daily_enabled = bool(rconf.get("daily", False))
+        self.room_enabled = bool(rconf.get("enabled", True))
+        self.room_daily_enabled = bool(rconf.get("daily", True))
         self._room_started_at = time.time()
         self._room_busy = False
         self._room_daily_file = os.path.join(self.state_dir, "room_daily.json")

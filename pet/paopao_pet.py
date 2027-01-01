@@ -528,6 +528,16 @@ def _load_persona() -> str:
             "只称呼用户为「老大」。说话短、像随手打字，不用客服腔。")
 
 
+def _proactive_screen_enabled() -> bool:
+    """底座的「主动识屏」开关；读不到或没装底座时默认关闭。"""
+    path = Path(os.environ.get("APPDATA", "")) / "dsh-pet-standalone-webm-chat" / "config.json"
+    try:
+        cfg = json.loads(path.read_text(encoding="utf-8-sig"))
+        return bool((cfg.get("proactive_screen") or {}).get("enabled"))
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def gateway_up() -> bool:
     try:
         with socket.create_connection(("127.0.0.1", GATEWAY_PORT), timeout=0.4):
@@ -3276,7 +3286,7 @@ class Pet(QWidget):
         self.svmenu = SvalbardMenu(self)
         # 2027-01-01：鼠标悬停快捷条（聊天/喂饭/摸摸/取物/静音）与静音状态
         self.hoverbar = None
-        self._hover_enabled = True       # 右键菜单「悬停快捷条」开关，state.json 持久化
+        self._hover_enabled = False      # 右键菜单「悬停快捷条」开关，state.json 持久化；默认关
         self._voice_muted = False
         self._hover_since = 0.0
         self._hover_hide_since = 0.0
@@ -5250,7 +5260,7 @@ class Pet(QWidget):
             print("[hover] 定位失败：%s" % exc, flush=True)
 
     def _show_hoverbar(self) -> None:
-        if not bool(getattr(self, "_hover_enabled", True)):
+        if not bool(getattr(self, "_hover_enabled", False)):
             return
         try:
             bar = self._hover_get_bar()
@@ -5295,7 +5305,7 @@ class Pet(QWidget):
         try:
             bar = getattr(self, "hoverbar", None)
             now = time.time()
-            if not bool(getattr(self, "_hover_enabled", True)):
+            if not bool(getattr(self, "_hover_enabled", False)):
                 self._hide_hoverbar("")
                 return
             pos = QCursor.pos()
@@ -7702,6 +7712,8 @@ class Pet(QWidget):
 
     # ---------------- 主动识屏 ----------------
     def _vision_tick(self) -> None:
+        if not _proactive_screen_enabled():
+            return
         if getattr(self, "_exercise", False):
             return
         if getattr(self, "_sing", None):
@@ -9932,7 +9944,7 @@ class Pet(QWidget):
         menu._ex_act = ex_act
         hb_act = menu.addAction("悬停快捷条")
         hb_act.setCheckable(True)
-        hb_act.setChecked(bool(getattr(self, "_hover_enabled", True)))
+        hb_act.setChecked(bool(getattr(self, "_hover_enabled", False)))
         hb_act.toggled.connect(self._set_hoverbar_enabled)
         menu._hoverbar_act = hb_act
         self._add_actions_menu(menu)
@@ -9996,7 +10008,7 @@ class Pet(QWidget):
         hb_act = getattr(menu, "_hoverbar_act", None)
         if hb_act is not None:
             hb_act.blockSignals(True)
-            hb_act.setChecked(bool(getattr(self, "_hover_enabled", True)))
+            hb_act.setChecked(bool(getattr(self, "_hover_enabled", False)))
             hb_act.blockSignals(False)
         cap = getattr(menu, "_cap_act", None)
         if cap is not None:
@@ -10288,13 +10300,13 @@ class Pet(QWidget):
             st = json.loads(STATE_FILE.read_text(encoding="utf-8"))
             self.scale = float(st.get("scale", DEFAULT_SCALE))
             self._pos = (int(st["x"]), int(st["y"]))
-            # 直播采集窗默认开着：它不可见、穿透鼠标，只是给 OBS 一个能抓的整屏画布
-            self._capture_want = bool(st.get("capture", True))
+            # 直播采集窗默认关；用户从右键菜单/托盘打开后写回 state.json
+            self._capture_want = bool(st.get("capture", False))
             self._clip_watch = bool(st.get("clip_watch", getattr(self, "_clip_watch", True)))
-            self._hover_enabled = bool(st.get("hoverbar", True))
+            self._hover_enabled = bool(st.get("hoverbar", False))
         except Exception:
             self._pos = None
-            self._capture_want = True
+            self._capture_want = False
 
     def _place_initial(self) -> None:
         if getattr(self, "_pos", None):
@@ -10319,7 +10331,7 @@ class Pet(QWidget):
                 "x": int(x), "y": int(y), "scale": self.scale,
                 "capture": bool(self.capture_on),
                 "clip_watch": bool(getattr(self, "_clip_watch", True)),
-                "hoverbar": bool(getattr(self, "_hover_enabled", True)),
+                "hoverbar": bool(getattr(self, "_hover_enabled", False)),
             }, ensure_ascii=False), encoding="utf-8")
         except Exception:
             pass
@@ -11989,7 +12001,7 @@ def main() -> int:
     # 2026-12-22：开场不再等网关/1400ms——show 后当场切到开场动画首帧，预存语音直接播，
     # 然后才做采集/网关等启动杂事，保证一露面就是开场，不会先演半个随机动作再被打断。
     pet.greet_on_open(delay_ms=0)
-    if getattr(pet, "_capture_want", True):
+    if getattr(pet, "_capture_want", False):
         pet.set_capture(True)
     pet.start_gateway()
     return app.exec()

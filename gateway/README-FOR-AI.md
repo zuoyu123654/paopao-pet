@@ -1,7 +1,8 @@
 # 泡泡陪伴网关 · 给 AI 的部署手册
 
 > **先读仓库根的 [AI-SETUP.md](../AI-SETUP.md)。** 本仓库的 `config.example.json`
-> 和代码默认值已经把全部可选模块、语音、守护线程关掉；语音启用前必须先让用户从六种里选。
+> 和代码默认值按作者当前：TTS 开（GPT-SoVITS）；麦克风语音、直播助手、专用识图、自己玩关；
+> 桌宠侧悬停快捷条、直播采集窗、主动识屏关；其余现有功能开。换语音引擎前先让用户从六种里选。
 > 这份文件主要留作单网关的深度部署/排障参考；与 `AI-SETUP.md` 冲突时以总手册为准。
 >
 > ⚠️ **先看称呼：本套默认把用户称为「老大」。**
@@ -36,7 +37,7 @@
 |---|---|---|
 | 桌宠 | dsh-pet-indesktop 的发行版（PyInstaller onedir） | `%LOCALAPPDATA%\Programs\dsh-pet-standalone-webm-chat\` 存在，`%APPDATA%\dsh-pet-standalone-webm-chat\config.json` 存在 |
 | Python 3.10+ | python.org 或系统自带 | `python --version` 跑得通；**别用带 `python3xx.zip` 的精简版**（venv 里会缺 `dis`） |
-| TTS（六选一，默认关） | ① 本地 GPT-SoVITS（想要自己的音色，含大肥鱼）② 豆包 ③ edge ④ MiMo ⑤ Windows SAPI ⑥ 其它 OpenAI 兼容 API | 见第 4 节和总手册；**没有也能先跑，网关会退回"只出文字"**；选 GPT-SoVITS 必须打 `gsv_patches/` 两个补丁 |
+| TTS（默认 GPT-SoVITS；换引擎先问六选一） | ① 本地 GPT-SoVITS（当前默认，泡泡音色）② 豆包 ③ edge ④ MiMo ⑤ Windows SAPI ⑥ 其它 OpenAI 兼容 API | 见第 4 节和总手册；没有音色包就没默认声音；选 GPT-SoVITS 必须打 `gsv_patches/` 两个补丁 |
 | 转写 9881（可选） | 只想看视频/直播才要 | `http://127.0.0.1:9881` 活着；仓库 `tools/asr_server.py` 就是现成的 |
 | OCR venv（可选） | `rapidocr_onnxruntime`，建议独立 venv | config 里 `video_watch.ocr_python` 指向它 |
 
@@ -63,14 +64,14 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 `ensure_running.ps1` 起 TTS 认 `config.json → tts.guard.launch`（和网关自愈同一份），
 旧写法 `mark` 也兼容。
 
-## 3. 配置（`config.json`，**必须改的只有四类**）
+## 3. 配置（`config.json`，至少需要看这些项）
 
 | 键 | 说明 |
 |---|---|
 | `api_key` | DeepSeek Key。也能用 Windows 凭据（`api_key_credential_target`），写这儿最省事 |
 | `vision.enabled` + `vision.profiles.qwen.api_key` | **识屏看图**：开 true 并填 Qwen（或任意 OpenAI 兼容多模态）Key；不开就走聊天模型，只有多模态模型才看得懂图 |
 | `upstream_base_url` / `model` | 上游。默认 DeepSeek；换别家 OpenAI 兼容也行 |
-| `tts.backend` | 默认留空且 `tts.enabled=false`；用户选定后写 `gpt-sovits` / `doubao` / `edge` / `mimo` / `sapi` / `custom`，见第 4 节 |
+| `tts.backend` | 默认 `gpt-sovits` 且 `tts.enabled=true`；换引擎先问用户六选一同等项：`gpt-sovits` / `doubao` / `edge` / `mimo` / `sapi` / `custom`，见第 4 节 |
 | `tts.ref_audio_path` + `tts.prompt_text` | 只有 GPT-SoVITS 要：参考音频和它说的那句原话 |
 | `tts.output_device` | **留空**＝跟系统默认（换耳机自动跟着走）；填 `Realtek` 这种名字片段才钉死 |
 | `video_watch.ocr_python` | 装了 OCR 才填 |
@@ -149,11 +150,11 @@ Invoke-WebRequest http://127.0.0.1:9888/bubble -Method POST -Body '{"text":"看�
 
 日志在 `logs\gateway.log`、`logs\bubble.log`。
 
-## 7. 可选模块（本仓库默认全关；不要一次全开）
+## 7. 功能模块与默认状态（按作者当前；不要擅自改）
 
 | 模块 | 开了会怎样 | 需要 |
 |---|---|---|
-| 识屏账本 / 摘要 | 识屏带前情、按时间说"刚才/之前" | 无（默认关，需手动打开） |
+| 识屏账本 / 摘要 | 识屏带前情、按时间说"刚才/之前" | 无（默认开） |
 | 看视频（通用） | 环回听声 + 字幕 OCR，自动进模式 | `soundcard`；OCR 可选 |
 | 直播/网课转写 | 「主播说的 / 网课老师说的」从 9881 来 | 跑 `tools/asr_server.py`（见第 13 节） |
 | 头顶气泡 | 我们生成的话用她那套气泡显示 | `PySide6-Essentials` |
@@ -162,7 +163,7 @@ Invoke-WebRequest http://127.0.0.1:9888/bubble -Method POST -Body '{"text":"看�
 | 直播弹幕（叠加层） | 连 B站直播间，按弹幕回话；托盘勾「直播弹幕」「回弹幕出声」 | 直播间号或 `bili` 账号；OBS 采集见 §10 |
 | DSH 状态播报 | 「开工/收工」这类状态念出来 | DSH + `dsh-pet-bridge` 事件 |
 | QQ 语音 | AstrBot 里发语音 | AstrBot + GPT_SoVITS 插件（见第 19 节） |
-| 作品手册（`lore.py`） | 自己查萌娘百科 + B站攻略并总结成本地手册；识屏/语音/聊到才检索一两段，不常驻 | 无（默认关；首次启动会在后台一本一本补，要联网） |
+| 作品手册（`lore.py`） | 自己查萌娘百科 + B站攻略并总结成本地手册；识屏/语音/聊到才检索一两段，不常驻 | 无（默认开；首次启动会在后台一本一本补，要联网） |
 
 作品手册（2026-11-17 加）：
 `lore/games/<作品>.md` 是自动生成的（玩法 / 操作 / 界面 / 术语 / 角色 / 时效），
@@ -318,7 +319,7 @@ Invoke-WebRequest http://127.0.0.1:9888/lore -UseBasicParsing   # 队列/状态
 - 关注：B站 `INTERACT_WORD` / `INTERACT_WORD_V2` 的 `msg_type=2`；
   粉丝团/上舰：`msg_type` 4/5/6、`GUARD_BUY`、`USER_TOAST_MSG` 都算，走同一条感谢。
 - 怎么谢**由她自己决定**（提示词只说「一句谢谢，自然点，别像客服；不许许愿、不许承诺送东西/抽奖/加好友」）。
-- 限频：`host.thanks_follow` / `host.thanks_fans`（本仓库默认关，要谢再开）、`host.thanks_min_gap`（默认 10 秒）、
+- 限频：`host.thanks_follow` / `host.thanks_fans`（当前开；直播助手总开关默认关）、`host.thanks_min_gap`（默认 10 秒）、
   `host.thanks_max_age`（默认 25 秒；出声时嗓子被占着，等一会儿再谢也不会丢）。
   同一个人同一类 1 小时内只谢一次。
 - 调试：`POST /host/test {"thanks":"follow","user":"测试观众"}`（`"thanks":"fans"` 试粉丝团）。

@@ -4,20 +4,24 @@
 > 目标：复刻「桌宠壳 + 陪伴网关 + 统一记忆」这一套。当前演示人格是 **泡泡**；仓库里的
 > 气泡文案、语音、动作名、角色素材、固定提示词都只对这个人格负责，**不是通用人格**。
 >
-> **默认状态：核心文字聊天和桌面宠可用；所有可选模块默认关，语音默认关。**
-> 在打开任何可选模块或语音之前，先问用户。语音必须先让用户在六种里选一种，不允许自作主张开。
+> **默认状态（作者 2027-01-01 当前配置）：** TTS 朗读开着（GPT-SoVITS 泡泡音色）；
+> 关闭的是**悬停快捷条、直播采集窗、主动识屏、麦克风语音模式（“语音关”）、直播助手**。
+> `vision.enabled`（专用识图模型）和 `selfplay.enabled`（她自己玩）也按当前关着；其余现有模块开着。
+> 需要改语音引擎、填别的 API Key、或打开高风险/自动化功能之前，先问用户。
 
 ## 0. 五条硬规矩
 
 1. **本仓库不含任何 Key / Cookie / 配置 / 日志 / 记忆状态。** 不要把它们提交回去；`gateway/config.json`、`logs/`、`audio/`、`memory/state/`、`ledger.jsonl`、`facts.jsonl` 已经在 `.gitignore`。
-2. **先问再开。** `config.example.json` 里所有 `enabled` 都是 `false`；核心聊天以外的东西都等用户点名。尤其不要因为“这样更完整”就偷偷开语音、识屏、直播、看片、自己玩（`selfplay` 会操作浏览器）或 B站账号。
-3. **语音默认关，六选一。** 用户没选引擎就保持 `tts.enabled=false`。选项：edge-tts、Windows 本地、豆包、小米 MiMo、大肥鱼 GPT-SoVITS、其他 OpenAI 兼容语音 API。细节见第 4 节，先照着问话模板问。
+2. **默认照当前档案，不要自己改开关。** `config.example.json` 与代码默认按作者当前：见上面那五项；其余按当前开。若为了别的用户/别的人格要改，先说明并得到同意；不要擅自加 B站账号、开 `selfplay`（会操作浏览器）或填付费 API Key。
+3. **语音分层：TTS 开，麦克风关。** 默认 `tts.enabled=true`、`tts.backend="gpt-sovits"`，用泡泡音色；`voice.enabled=false`、`voice.mode="off"`（托盘显示“语音关”）。六种引擎仍是：edge-tts、Windows 本地、豆包、小米 MiMo、大肥鱼 GPT-SoVITS、其他 OpenAI 兼容语音 API。要换默认音色/引擎、或给别的人格用，先按第 5 节问用户六选一；不填别的 Key、不要擅自开麦克风。
 4. **演示人格不是通用模板。** 默认只给两行泡泡人格（见 `DEFAULT_PERSONA.md`）。换人格时整体改写，不要只改名字后继续保留「老大 / 本鲸鱼娘 / 大肥鱼 / 白饭」这些泡泡设定；更不要拿泡泡的音色/动作包冒充新人格。
 5. **不要装错底座。** 桌宠底座用 [MerZlin/dsh-pet-indesktop](https://github.com/MerZlin/dsh-pet-indesktop) 的 **v4.4.0** 经典版
    `dsh-pet-standalone-webm-chat`。不要装 v5.x PetCore；目录、配置键和角色包格式都不一样。
 
-> 模板里仍可能出现少量 `true`（如 `vision.fallback_to_chat`、`tts.streaming_first`、`watch_focus`），
-> 那是底层回退/质量参数，不是功能总开关。**可选模块总开关、语音、主动行为默认都是关的。**
+> **别把这几项一起搞混**：桌宠右键的“直播采集窗”在 `state.json` 的 `capture`（默认 `false`）；
+> 网关的 `bubble.capture_window` 是给 OBS 抓“泡泡气泡（全屏）”的另一层，本示例按作者当前保留 `true`。
+> “主动识屏”读底座 `config.json` 的 `proactive_screen.enabled`（默认 `false`）。
+> “麦克风语音模式”是网关 `voice.enabled` 与托盘“语音关”，不是 TTS 朗读。
 
 ## 1. 这里有什么
 
@@ -27,6 +31,7 @@
 | `gateway/` | 陪伴网关，本地 `127.0.0.1:9888`，OpenAI 兼容。负责聊天、识屏、语音、气泡、直播助手、看片、小游戏、记忆写入。 |
 | `memory/` | 统一记忆：L1 识海 + L2 实时经历 + L3 此刻状态。纯标准库。 |
 | `DEFAULT_PERSONA.md` | 默认的两行泡泡人格，不是强制身份。 |
+| `docs/DEVLOG-FOR-AI.md` | 作者原《总装手册》的脱敏历史参考。先看 AI-SETUP，再用它查实现和踩坑。 |
 | `AI-SETUP.md` | 本文。 |
 | `THIRD_PARTY_NOTICES.md` | 第三方代码/素材许可和来源。 |
 
@@ -34,6 +39,8 @@
 
 - 桌宠底座（闭源 PyInstaller）和 `shenshen` 角色包；
 - GPT-SoVITS / RVC 的模型权重；
+- 唱歌用的 RVC 泡泡音色包（`paopao-singing-rvc.zip`）；
+- 大肥鱼二创表情包（`dafeiyu-memes.zip`）；
 - DeepSeek / 豆包 / 小米 / 其它语音服务的 Key；
 - B站登录态（`bili-cli` 的 `credential.json`）；
 - GPT-SoVITS、ASR、RapidOCR、ffmpeg 等本机运行环境。
@@ -50,11 +57,11 @@
 | 角色包 | 本仓库 Release 的 `shenshen.zip`（或上游 `assets-v1` 七个分包） | `%APPDATA%\dsh-pet-standalone-webm-chat\characters\shenshen\2.0.0-base-640x360\character.json` 存在 |
 | 模型 Key | DeepSeek 或任意 OpenAI 兼容上游 | 能正常调用一次聊天 |
 
-**可选（用户点名后再装）**
+**默认 TTS 和可选能力**
 
 - `ffmpeg` 在 PATH 里：edge / 豆包 / MiMo / Windows SAPI / 自定义 TTS 需要它转成 wav。
-- `pip install edge-tts keyring comtypes`：分别是 edge、系统凭据、Windows SAPI 所需。
-- GPT-SoVITS v2Pro：用户选「大肥鱼」或要自己的本地音色时再装。
+- `pip install edge-tts keyring comtypes`：选 edge / 系统凭据 / Windows SAPI 时才需要。
+- GPT-SoVITS v2Pro + Release 音色包：默认 TTS 用 `gpt-sovits` 泡泡音色，不装就没有默认语音；要换引擎时先问用户。
 - `gateway/tools/asr_server.py`（9881）：语音输入 / 看片字幕才要；可用 faster-whisper 或 funasr。
 - `rapidocr_onnxruntime` 独立 venv：看视频的字幕 OCR 才要；填 `video_watch.ocr_python`。
 - B站 `bili` CLI / 登录态：直播助手和 B站历史/字幕才要。
@@ -62,9 +69,9 @@
 - Tampermonkey 用户脚本：看片需要网页音轨时，装 `gateway/browser_ext/paopao-player.user.js`。
 
 > 其它可选组件见 [gateway/README-FOR-AI.md](gateway/README-FOR-AI.md)。那份是单网关的深度手册；
-> 默认值以本文和本仓库的 `gateway/config.example.json` 为准。它里面出现「默认开」的地方是旧版描述，已被本仓库全关模板覆盖。
+> 默认值以本文和本仓库的 `gateway/config.example.json` 为准；`README-FOR-AI.md` 是深度参考，里面的旧默认值不覆盖本仓库模板。
 
-## 3. 安装（核心版，先不碰语音和可选模块）
+## 3. 安装（按当前默认档案）
 
 ### 3.1 拿仓库
 
@@ -90,8 +97,20 @@ cd paopao-pet
 
 `shenshen.zip` 顶层已经是 `shenshen/...`，直接解压到 `characters` 根目录即可。角色包是
 **CC BY-NC-SA 4.0（署名—非商业—相同方式共享）**，来源见 `THIRD_PARTY_NOTICES.md`；
-商用或换人物必须换素材。不要装完底座就把桌宠自己的「AI 对话/报时语音/识屏/主动搭话」全打开，
-默认只留核心，其余等用户点名。
+商用或换人物必须换素材。底座自己的「AI 对话/报时语音/识屏/主动搭话」别和本仓库的两套一起开；
+底座的主动识屏按默认档案设 `proactive_screen.enabled=false`，自建壳的悬停快捷条/直播采集窗默认也关（见下）。
+
+底座 `%APPDATA%\dsh-pet-standalone-webm-chat\config.json` 里至少把这几项对齐（只改这些键，先备份整份，别重写整个文件）：
+
+```json
+{
+  "proactive_screen": {"enabled": false},
+  "stream_capture_mode": false,
+  "chat_reply_voice_enabled": false
+}
+```
+
+自建壳的 `pet/state.json` 里 `hoverbar` 和 `capture` 的代码默认也是 `false`；第一次启动自动生成。
 
 ### 3.3 网关
 
@@ -100,7 +119,7 @@ cd gateway
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-安装脚本会建 `.venv`、装 `requirements.txt`、把全关的 `config.example.json` 复制成 `config.json`。
+安装脚本会建 `.venv`、装 `requirements.txt`、把当前默认的 `config.example.json` 复制成 `config.json`。
 编辑 **本机** `config.json`（它被 `.gitignore` 忽略），至少填：
 
 ```json
@@ -113,7 +132,9 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 DeepSeek 默认即可；换别家 OpenAI 兼容服务时同时改 `upstream_base_url`、`upstream_chat_path`、`model`。
-如果上游不是 DeepSeek，不要照抄 `deepseek-chat`。
+模板的 `model` 按作者当前填 `deepseek-flash`；如果上游不支持，改成你自己的模型名。
+默认 TTS 是开的（`gpt-sovits`）。要得到和演示相同的声音，按 5.3 下载 Release 音色包并填 `tts.ref_audio_path` /
+`tts.guard.launch`；如果没有这个音色或用户要换，先问六选一，别让默认设置静默失败。
 
 启动：
 
@@ -123,7 +144,7 @@ Invoke-WebRequest http://127.0.0.1:9888/health -UseBasicParsing
 Invoke-WebRequest http://127.0.0.1:9888/doctor -UseBasicParsing
 ```
 
-`/doctor` 中未开启模块报缺东西可以忽略；不要为了让全绿去打开功能。只处理你已按用户要求启用的部分。
+`/doctor` 会按当前默认配置报缺项；未开启模块（如直播助手、麦克风语音）的提示可以忽略，先处理默认开启的 TTS、气泡、识屏/记忆等相关项。
 
 ### 3.4 默认人格
 
@@ -194,30 +215,35 @@ cd ..\pet
    不要用 `paopao-ref.wav` 给别的人格配音。
 6. **记忆**：默认记忆里若已有泡泡人设内容，换人格前先决定是否清空 `memory/state/`；
    不要把旧人格的事实和称呼带给新人格。`PAOPAO_MEMORY_STATE_DIR` 可指定独立状态目录。
-7. **表情包/附加素材**：`pet/meme_bubble.py` 读 `%PAOPAO_ROOM%\表情包`（本仓库不带）；
-   没有就保持关闭或不使用。不要直接沿用泡泡二创图。
+7. **表情包/附加素材**：`pet/meme_bubble.py` 读 `%PAOPAO_ROOM%\表情包`；当前演示的 174 张泡泡二创在
+   Release `dafeiyu-memes.zip`（解压后得到 `表情包/`）。没有这个目录就没有表情包气泡，不会报错。
+   换人格时不要直接沿用泡泡二创图。
 8. 游戏/角色联动人设：`pet/sv_naluo_persona.md`、`pet/train_*_persona.md` 是别的角色设定，不是默认人格；
    除非用户也要那些联动，否则不要改入主聊天人格。
 
 改完做一轮冒烟：问名字、称呼、自我介绍、被冒犯时反应；再检查直播/语音文本里有没有残留「老大/泡泡」。
 
-## 5. 语音：六选一，默认关
+## 5. 语音：TTS 默认开，麦克风默认关
 
-### 5.1 先问用户（必须照做）
+### 5.1 默认和何时需要问
 
-在动任何 `tts.enabled` 之前，先发这句（可按用户语言调整）：
+作者当前的状态：**TTS 朗读开着**（`tts.enabled=true`、`tts.backend="gpt-sovits"`，
+`speak_chat=true`、`speak_vision=true`）；**麦克风语音模式关**（`voice.enabled=false`、`voice.mode="off"`）。
+`voice` 是麦克风输入，`tts` 是她开口说话，不是同一件事。
 
-> 语音现在是关的，要开吗？只能选一种：
+默认音色是 **泡泡的 GPT-SoVITS**，它需要 Release 里的音色包；没有这个音色包的话，默认 TTS 不会出声。
+如果用户没有这个音色、想换别的引擎，或者要配一个新人格，**先问用户六选一**：
+
+> 默认是 GPT-SoVITS 的泡泡音色；要换的话，选一个：
 > ① edge-tts（免费，需联网）；② Windows 本地语音（离线，音色取决于系统）；
 > ③ 豆包语音 2.0（要 API Key，需联网）；④ 小米 MiMo（要 API Key，需联网）；
-> ⑤ 泡泡的本地 GPT-SoVITS 音色（需要权重和显卡/环境）；⑥ 其他兼容 OpenAI `/audio/speech` 的语音 API（要 Key）。
-> 也可以不选，保持关闭。
+> ⑤ 泡泡的本地 GPT-SoVITS 音色（当前默认，要音色包和运行环境）；
+> ⑥ 其他兼容 OpenAI `/audio/speech` 的语音 API（要 Key）。也可以关掉 TTS 只留文字。
 
-用户没回答之前：`tts.enabled=false`、`speak_chat=false`、`speak_vision=false`，不要配置 Key，
-不要调用 `/say` 试听。用户选了才继续。用户也可以说“只开文字聊天，不要声音”。
+用户没选之前，**不要改默认后端、不要填别家的 Key、不要打开麦克风**；默认环境缺音色的话，
+先告诉用户缺什么，再问是否换引擎。不要把 TTS 默认开误当成“可以替用户选云厂商”。
 
-> `config.json` 里的 `tts.backend` 默认是空串（表示跟随桌宠自己的设置，容易走偏）。**启用时一定显式写六选一之一**：
-> `edge` / `sapi` / `doubao` / `mimo` / `gpt-sovits` / `custom`。
+> `tts.backend` 的有效值是 `edge` / `sapi` / `doubao` / `mimo` / `gpt-sovits` / `custom`，默认 `gpt-sovits`。
 > 桌宠应用里自带的“语音报时”是另一套四引擎，不属于这六项；若不用它，在底座设置或配置里关掉
 > `voice_chime_enabled=false`、`chat_reply_voice_enabled=false`，免得两套声音一起响。
 
@@ -238,15 +264,16 @@ cd ..\pet
 {
   "tts": {
     "enabled": true,
-    "backend": "edge"
+    "backend": "gpt-sovits"
   },
   "speak_chat": true,
-  "speak_vision": false
+  "speak_vision": true
 }
 ```
 
-`speak_chat` 控制聊天朗读，`speak_vision` 控制识屏朗读；如果用户只要“说话回复”，一般只开前一个。
-`tts.guard.enabled` 是守护 GPT-SoVITS 的，只有选了 `gpt-sovits` 并填了 `tts.guard.launch` 再开。
+这是作者当前的默认。`speak_chat` 控制聊天朗读，`speak_vision` 控制识屏朗读。
+`tts.guard.enabled` 是守护 GPT-SoVITS 的，默认 `true`，但仓库模板的 `tts.guard.launch` 留空；
+使用 GPT-SoVITS 前按 5.3 填好，否则它只会探端口/报错。改选 edge / 豆包 / MiMo / SAPI / custom 时可把 guard 关掉。
 
 ### 5.3 选「大肥鱼」时
 
@@ -346,41 +373,52 @@ python -c "import getpass,keyring; keyring.set_password('dsh-pet-standalone','tt
 ### 5.5 验证
 
 1. 启动网关，看日志 `语音后端：...` 是否是你选的；
-2. 用户同意后，再 `POST /say` 或说一句短话，确认声音和延迟；
+2. 确认默认配置（或用户选好引擎）后，再 `POST /say` 或说一句短话，确认声音和延迟；
 3. 选 edge / sapi / doubao / mimo / custom 时，缺 Key、缺依赖都应在日志里说清；
 4. 选 gpt-sovits 时等首次加载 60–90 秒，不要以为挂了。
 
-## 6. 可选模块（全部默认关）
+### 5.6 唱歌的音色（RVC）
 
-先用 `/status` 或 `config.json` 看状态。下表只是用户点名后才动的总开关；打开前先确认依赖和费用。
+唱歌和说话是两套模型：TTS 用 GPT-SoVITS，唱歌用 RVC。当前选中的唱歌音色是
+`voice-mxs1w42c`（泡泡），在 Release 的 `paopao-singing-rvc.zip` 里，含 `model.pth`、`model.index`、
+`voice.json`。这是本机 `dsh-singinglab` 插件当前用的音色，不是完整唱歌引擎。
+
+- 解压到 `%USERPROFILE%\.dsh\dsh-singinglab\`，得到 `voices\voice-mxs1w42c\model.pth` 等文件；
+- 在 `dsh-singinglab` 的设置里选 `voice-mxs1w42c`（或在它的 `settings.json` 里设 `"voice": "voice-mxs1w42c"`）；
+- 唱歌还需要 `dsh-singinglab` 插件本体、Applio/RVC 运行环境、基础模型（`rvc-base`、`whisper-large-v3`、
+  `sep-polarformer`、`kara-*` 等，本仓库和 Release 不含这些环境）；
+- 该音色只属于演示人格；换人格/商用前同样要确认参考素材和使用权。用户不要时不要强行安装或切歌。
+
+## 6. 功能开关与当前默认
+
+先用 `/status` 或 `config.json` 看状态。默认档案不是“全部关闭”：桌宠侧悬停快捷条、直播采集窗、主动识屏关；
+网关侧 `voice.enabled`（麦克风）、`host.enabled`（直播助手）、`vision.enabled`（专用识图）和
+`selfplay.enabled`（她自己玩）关；其余按当前开。下表是各开关打开后的作用；改默认前先确认依赖、账号和费用。
 
 | 开关 | 打开后 | 还需要什么 / 提醒 |
 | --- | --- | --- |
-| `vision.enabled` | 让识屏用多模态模型 | 填 `vision.active` 与对应 profile 的 `api_key`；可加 `frame_buffer.enabled`、`chat_screen_look`、`look_guard.enabled` |
-| `voice.enabled` | 麦克风语音输入（热键模式） | 9881 ASR、麦克风、`sounddevice`；和 TTS 输出是两件事，也要先问 |
-| `bubble.enabled` | 网关生成的气泡 | PySide6；`capture_window` 给 OBS 采集；选开 |
-| `video_watch.enabled` | 通用视频/番剧/直播听声与字幕 | `soundcard`、ASR；OCR 可选 |
-| `player_watch.enabled` | B站播放进度/CC 字幕 | 浏览器用户脚本；`bili` CLI |
-| `game_watch.enabled` | 前台游戏自动进游戏模式 | `game_apps` / `titles.json` |
-| `host.enabled` | B站直播间弹幕/礼物/欢迎/感谢（`host.speak` 另开） | `room_id`、`bili` 登录态；礼物合并、门槛、感谢子开关都在 `host.*` |
-| `dsh.enabled` | DSH 开工/收工等事件播报 | DSH + `dsh-pet-bridge`；`dsh.speak_tools` 可单独关 |
-| `lore.enabled` | 自动查百科/B站做作品手册 | 联网、后台生成；子开关 `lore.moegirl/bili/progress` 默认也关 |
-| `facts.enabled` | 记用户亲口纠正的事实 | 会跨识屏/聊天使用 |
-| `ledger_digest.enabled` | 把旧识屏记录压成摘要 | 只有开识屏才有意义 |
-| `title_learner.enabled` / `game_versions.enabled` / `bili_previews.enabled` | 识作品/查版本/立绘预热 | 联网，后台任务 |
-| `presence.enabled` | 主动碎碎念、身体小动作 | `presence.mutter` / `actions` 另开；可能自动说话/动作 |
-| `care.enabled` | 喝水/起身/护眼提醒 | 只有用户要才开 |
-| `diary.enabled` | 每天写陪伴日记 | 写记忆/状态 |
-| `game_result.enabled` | 看游戏结算并回应 | 依赖识屏/截图；可能误判 |
-| `game_watch.enabled` | 自动识别游戏 | 可设置 `game_apps` |
-| `selfplay.enabled` | 她自己开浏览器/看页面/操作 | **高风险，必须逐项授权**；`allow_input` 默认 false，别随便开 |
-| `room.enabled` | 她的房间/每日房间时间 | 房间目录 `PAOPAO_ROOM`；默认 `%USERPROFILE%\paopao_home` |
-| `asr_guard.enabled` / `tts.guard.enabled` | 自动拉起 9881 ASR / 9882 TTS | 先在 `launch` 填真实路径，否则只会报错 |
+| `vision.enabled`（当前关） | 让识屏用单独的多模态模型 | 填 `vision.active` 与对应 profile 的 `api_key`；`fallback_to_chat=true` 时也可用聊天模型；`frame_buffer.enabled`、`chat_screen_look`、`look_guard.enabled` 默认开 |
+| `voice.enabled`（默认关） | 麦克风语音输入（热键模式） | 9881 ASR、麦克风、`sounddevice`；和 TTS 输出是两件事；要开先问用户 |
+| `bubble.enabled`（默认开） | 网关生成的气泡 | PySide6；`capture_window` 是网关给 OBS 抓“泡泡气泡（全屏）”的另一层（当前开），不是桌宠右键的直播采集窗 |
+| `video_watch.enabled`（默认开） | 通用视频/番剧/直播听声与字幕 | `soundcard`、ASR；OCR 可选 |
+| `player_watch.enabled`（默认开） | B站播放进度/CC 字幕 | 浏览器用户脚本；`bili` CLI |
+| `game_watch.enabled`（默认开） | 前台游戏自动进游戏模式 | `game_apps` / `titles.json`；默认开 |
+| `host.enabled`（默认关，直播助手） | B站直播间弹幕/礼物/欢迎/感谢（`host.speak` 默认 true） | `room_id`、`bili` 登录态；礼物合并、门槛、感谢子开关当前也开 |
+| `dsh.enabled`（默认开） | DSH 开工/收工等事件播报 | DSH + `dsh-pet-bridge`；`dsh.speak_tools` 默认关 |
+| `lore.enabled`（默认开） | 自动查百科/B站做作品手册 | 联网、后台生成；`lore.moegirl/bili/progress` 默认也开 |
+| `facts.enabled`（默认开） | 记用户亲口纠正的事实 | 会跨识屏/聊天使用 |
+| `ledger_digest.enabled`（默认开） | 把旧识屏记录压成摘要 | 配合识屏/账本使用 |
+| `title_learner.enabled` / `game_versions.enabled` / `bili_previews.enabled`（默认开） | 识作品/查版本/立绘预热 | 联网，后台任务 |
+| `presence.enabled`（默认开） | 主动碎碎念、身体小动作 | `presence.mutter` / `actions` 默认也开；可能自动说话/动作 |
+| `care.enabled`（默认开） | 喝水/起身/护眼提醒 | 会主动提醒 |
+| `diary.enabled`（默认开） | 每天写陪伴日记 | 写记忆/状态 |
+| `game_result.enabled`（默认开） | 看游戏结算并回应 | 依赖截图/识屏；可能误判 |
+| `selfplay.enabled`（当前关） | 她自己开浏览器/看页面/操作 | **高风险，必须逐项授权**；`allow_input` 默认 false |
+| `room.enabled`（默认开） | 她的房间/每日房间时间 | 房间目录 `PAOPAO_ROOM`；默认 `%USERPROFILE%\paopao_home` |
+| `asr_guard.enabled` / `tts.guard.enabled`（默认开） | 自动拉起 9881 ASR / 9882 TTS | 先在 `launch` 填真实路径，否则只会探端口/报错 |
 
-要复刻「我们现在这一套全功能」，是另一件事：让用户逐项确认后，再对照本表把需要的 `enabled` 打开，
-按 `gateway/README-FOR-AI.md` 配 B站、ASR、OCR、DSH、用户脚本、技能/小游戏。**不要一次全开**；
-先让文字聊天和 TTS 稳定，再加识别、看片、直播、自动化。高风险项（直播账号、`selfplay`、声音输入）
-每次都要单独得到用户同意。
+改成别的默认档案（尤其打开 `selfplay`、`host`、麦克风或 `vision.enabled`）之前先问用户；
+B站账号、付费语音、自动化控制尤其要单独确认。先让文字聊天和默认 TTS 稳定，再按用户需要加识别、看片、直播。
 
 ## 7. 统一记忆
 
@@ -422,19 +460,19 @@ python .\memory\feature_audit.py
 
 ```powershell
 cd gateway
-python .\tests\test_default_off.py      # 默认全关 + 六种语音名
+python .\tests\test_default_profile.py  # 当前默认档案 + 六种语音名
 python .\tests\test_tts_custom.py       # 自定义语音 API 的离线契约
 Invoke-WebRequest http://127.0.0.1:9888/health -UseBasicParsing
 Invoke-WebRequest http://127.0.0.1:9888/doctor -UseBasicParsing
 ```
 
-离线测试不需要 API Key，也不会联网/发声。想听她说话必须由用户选好语音后再测。
+离线测试不需要 API Key，也不会联网/发声。想听默认 GPT-SoVITS 声音，需要按 5.3 下载并启动音色包。
 
 常见坑：
 
 - **9888 端口占用**：先 `Get-NetTCPConnection -LocalPort 9888`，不要开第二个网关。
 - **AI 回复超时**：有些模型把 token 用在思考上没正文；看 `gateway/README-FOR-AI.md` 的 `chat_thinking`。默认 `low` 比 `high` 稳。
-- **没有声音**：先确认用户选了哪一种，再看 `语音后端` 日志、Key、ffmpeg、9882/网络。
+- **没有声音**：默认是 GPT-SoVITS；先看音色包、`tts.ref_audio_path`、`tts.guard.launch`、9882 端口和 `语音后端` 日志；换过引擎再看 Key、ffmpeg/网络。
 - **混用两套语音**：底座自带的报时/回复朗读和网关 TTS 不要同时开。
 - **新人格仍说“老大/本鲸鱼娘”**：说明只改了人设卡，没清提示词/固定句/CALL_NAMES/语音。
 - **没有角色包**：只有底座没有 `shenshen` 动画时，桌宠不会正常显示；先解压角色包。
@@ -452,4 +490,6 @@ Invoke-WebRequest http://127.0.0.1:9888/doctor -UseBasicParsing
 - GPT-SoVITS、RVC、豆包、小米 MiMo、edge-tts、websocket-client、brotli、little-whale-memory 等按各自许可；
   详见 `THIRD_PARTY_NOTICES.md`。
 - Release 的泡泡音色包只服务本仓库演示；参考音频/训练素材的权利与商用限制由使用者自行确认，不要拿它给其他人格配音或商用。
+- Release 的 `paopao-singing-rvc.zip`（唱歌 RVC 音色）同样只服务演示；它不包含 `dsh-singinglab`/Applio 运行环境。
+- Release 的 `dafeiyu-memes.zip` 是泡泡二创表情包，随演示人格使用；转作别的人格或商用前要确认各图来源和许可。
 - 本仓库不包含 API Key、B站 Cookie、日志、记忆数据、游戏存档和浏览器 profile。

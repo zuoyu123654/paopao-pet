@@ -9,11 +9,14 @@
 - **角色立绘/动作素材**：Release `assets-v1` 的 `shenshen.zip` 和 `pet/` 中的角色图标/动作条。
   动画素材出处是 [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet)，由
   [MerZlin/dsh-pet-indesktop](https://github.com/MerZlin/dsh-pet-indesktop) v4.4.0 角色系统打包
-  （`shenshen` 2.0.0）。形象授权为 **CC BY-NC-SA 4.0**（署名・非商业・相同方式共享），与 MIT 不兼容：
+  （`shenshen` 2.0.0）。形象授权为 **CC BY-NC-SA 4.0**（署名・非商业・相同方式共享，<https://creativecommons.org/licenses/by-nc-sa/4.0/>），与 MIT 不兼容：
   再分发须保留署名并沿用同一许可，商用需另行取得许可或换素材。详见 `pet/README.md`、`AI-SETUP.md` 第 10 节。
-- **GPT-SoVITS / RVC 声音权重**：仓库 git 历史不保存权重。Release `assets-v1` 的泡泡音色包
-  （`paopao-dafeiyu-*`、`paopao-ref.wav`、`tts_infer_dafeiyu.yaml`）只用于本仓库演示；
+- **GPT-SoVITS / RVC 声音权重**：仓库 git 历史不保存权重。Release `assets-v1` 的说话音色包
+  （`paopao-dafeiyu-*`、`paopao-ref.wav`、`tts_infer_dafeiyu.yaml`）和唱歌音色包
+  `paopao-singing-rvc.zip` 只用于本仓库演示；
   参考音频/训练素材的权利与商用限制由使用者自行确认，不要给别的人格复用。GPT-SoVITS 本身是独立项目。
+- **大肥鱼二创表情包**：Release `assets-v1` 的 `dafeiyu-memes.zip`（174 张 `ds_*` 图 + 元数据）。
+  这是同一演示人格的社区二创合集，不是 MIT 代码；整套再分发/商用前需确认各图来源与授权，换人格时不要沿用。
 - **预存开场问候音频**：`pet/open_greetings/audio/` 是泡泡音色的运行裁片，跟随该角色/音色的权利限制；
   换人格时不要沿用。
 - 其他小图标/音效/网页游戏图片：来自本机项目资源或上游素材；本仓库按原样公开，不代表这些素材单独授予 MIT。

@@ -1,15 +1,65 @@
 {
   "listen_host": "127.0.0.1",
   "listen_port": 9888,
+  "presence": {
+    "enabled": true,
+    "beat_seconds": 120,
+    "min_gap": 40,
+    "max_gap": 240,
+    "mutter": true,
+    "actions": true,
+    "volume": 0.92,
+    "afterglow_chance": 0.6,
+    "afterglow_min": 45,
+    "afterglow_max": 75,
+    "action_min_gap": 16,
+    "action_max_gap": 36
+  },
+  "game_result": {
+    "enabled": true,
+    "interval": 3.0,
+    "cooldown": 90,
+    "region": [
+      0.15,
+      0.45,
+      0.85,
+      0.92
+    ],
+    "death": [
+      "战斗失败",
+      "挑战失败",
+      "队伍全灭",
+      "复苏",
+      "重新挑战"
+    ],
+    "win": [
+      "挑战成功",
+      "战斗胜利",
+      "获得奖励",
+      "结算"
+    ]
+  },
+  "care": {
+    "enabled": true,
+    "water_minutes": 60,
+    "stand_minutes": 70,
+    "eyes_minutes": 45,
+    "max_per_day": 8
+  },
+  "diary": {
+    "enabled": true,
+    "hour": 23,
+    "minute": 0,
+    "min_rows": 5
+  },
   "upstream_base_url": "https://api.deepseek.com",
   "upstream_chat_path": "/v1/chat/completions",
   "api_key": "",
-  "api_key_credential_target": "",
-  "model": "deepseek-chat",
+  "api_key_credential_target": "provider/openai-main@dsh-pet-standalone",
   "upstream_timeout": 300,
   "vision": {
     "enabled": false,
-    "active": "",
+    "active": "qwen",
     "fallback_to_chat": true,
     "profiles": {
       "qwen": {
@@ -24,32 +74,47 @@
       }
     }
   },
+  "selfplay": {
+    "enabled": false,
+    "interval_minutes": 8,
+    "max_per_hour": 4,
+    "quiet_hours": [
+      0,
+      7
+    ],
+    "home": "",
+    "allow_input": false,
+    "allow_open": {
+      "记事本": "notepad.exe",
+      "计算器": "calc.exe",
+      "画图": "mspaint.exe",
+      "Edge浏览器": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    },
+    "allow_url": [
+      "https://www.bilibili.com",
+      "https://www.baidu.com",
+      "https://cn.bing.com",
+      "https://search.bilibili.com"
+    ],
+    "goal": "去B站搜一下鲸鱼视频，看到什么就记一句",
+    "minutes": 25,
+    "watch_dwell_min_seconds": 25,
+    "watch_dwell_max_seconds": 75,
+    "watch_dwell_ratio": 0.35
+  },
   "host": {
     "enabled": false,
-    "speak": false,
+    "speak": true,
     "room_id": 0,
     "reply_interval_seconds": 25,
     "message_ttl_seconds": 20,
     "max_queue": 30,
     "bubble_scale": 2.0,
     "name_max_chars": 6,
-    "bubble_duration_seconds": 10,
     "reply_max_chars": 60,
-    "welcome": false,
-    "welcome_min_gap": 20,
-    "welcome_max_age": 15,
-    "thanks_follow": false,
-    "thanks_fans": false,
-    "thanks_min_gap": 10,
-    "thanks_max_age": 25,
-    "thanks_guard": false,
-    "thanks_gift": false,
-    "gift_merge_seconds": 15,
-    "gift_max_per_minute": 6,
-    "gift_min_value": 0.0,
-    "thanks_sc": false,
-    "block_words": [],
-    "welcome_model": false,
+    "bubble_duration_seconds": 10,
+    "welcome": true,
+    "welcome_model": true,
     "welcome_model_medal": 15,
     "welcome_model_ratio": 0.7,
     "welcome_model_ratio_low": 0.08,
@@ -57,22 +122,34 @@
     "welcome_crowd_queue": 4,
     "welcome_crowd_per_min": 8,
     "welcome_crowd_medal": 10,
-    "welcome_keep": 90
+    "welcome_keep": 90,
+    "welcome_min_gap": 20,
+    "welcome_max_age": 15,
+    "thanks_follow": true,
+    "thanks_fans": true,
+    "thanks_min_gap": 10,
+    "thanks_max_age": 25,
+    "thanks_guard": true,
+    "thanks_gift": true,
+    "gift_merge_seconds": 15,
+    "gift_max_per_minute": 6,
+    "gift_min_value": 0.0,
+    "thanks_sc": true,
+    "block_words": []
   },
   "tts": {
-    "enabled": false,
-    "backend": "",
+    "enabled": true,
+    "backend": "gpt-sovits",
     "api": "http://127.0.0.1:9882",
     "api_stream": "http://127.0.0.1:9882",
     "api_file": "",
     "ref_audio_path": "",
-    "prompt_text": "",
+    "prompt_text": "今天2月11日，路过了一整条街的黑屏幕",
     "prompt_lang": "zh",
     "text_lang": "zh",
     "max_sentences": 40,
     "max_chars_per_sentence": 32,
     "first_min_chars": 10,
-    "first_max_chars": 22,
     "second_min_chars": 5,
     "early_sentences": 3,
     "early_min_chars": 8,
@@ -102,12 +179,12 @@
     "max_internal_pause": 0,
     "output_device": "",
     "synth_parallel": 2,
-    "tight_sentence_edges": true,
-    "sentence_head_pad": 0.03,
-    "sentence_tail_pad": 0.08,
-    "reading_fixes": {},
+    "reading_fixes": {
+      "弹幕": "蛋幕",
+      "茜特菈莉": "希特菈莉"
+    },
     "guard": {
-      "enabled": false,
+      "enabled": true,
       "check_seconds": 15,
       "wait_seconds": 120,
       "relaunch_cooldown_seconds": 90,
@@ -118,8 +195,9 @@
         "workdir": ""
       }
     },
-    "second_max_chars": 22,
+    "first_max_chars": 22,
     "stream_second_sentence": false,
+    "second_max_chars": 22,
     "custom": {
       "endpoint": "",
       "base_url": "https://api.openai.com/v1",
@@ -137,20 +215,16 @@
       "timeout": 120
     }
   },
-  "speak_chat": false,
-  "speak_vision": false,
-  "inject_vision_ledger": false,
-  "chat_screen_look": false,
-  "mouse_look": {
-    "enabled": false,
-    "cooldown_seconds": 3
-  },
-  "inject_vision_context": false,
+  "speak_chat": true,
+  "speak_vision": true,
+  "inject_vision_ledger": true,
   "wipe_owner_word": true,
-  "memory_inbox_url": "",
-  "memory_inbox_scenarios": [],
+  "memory_inbox_url": "http://127.0.0.1:9889/pet/inbox",
+  "memory_inbox_scenarios": [
+    "vision"
+  ],
   "dsh": {
-    "enabled": false,
+    "enabled": true,
     "event_dir": "",
     "speak_tools": false,
     "tool_min_interval": 25,
@@ -161,7 +235,7 @@
   "inject_recent_minutes": 45,
   "inject_recent_entries": 3,
   "ledger_digest": {
-    "enabled": false,
+    "enabled": true,
     "interval_hours": 3,
     "min_entries": 8,
     "max_entries": 300,
@@ -169,30 +243,27 @@
     "retention_hours": 24
   },
   "frame_buffer": {
-    "enabled": false,
+    "enabled": true,
     "interval_seconds": 1.5,
     "keep": 8,
     "frame_width": 640,
     "jpeg_quality": 82,
     "grid_frames": 4,
-    "frame_idle_interval": 4.0,
-    "attach_to_vision": false,
-    "black_ratio": 0.92,
+    "attach_to_vision": true,
     "shot_width": 1280,
     "shot_quality": 90,
     "hi_res_width": 1600,
     "hi_res_quality": 90
   },
   "bubble": {
-    "enabled": false,
+    "enabled": true,
     "duration_ms": 10000,
     "max_chars": 60,
-    "capture_window": false,
-    "capture_offset_px": 70,
+    "capture_window": true,
+    "use_pet_window_rect": false,
     "reply_duration_ms": 5000,
     "reply_per_char_ms": 180,
     "reply_max_ms": 15000,
-    "use_pet_window_rect": false,
     "tray_only": true
   },
   "voice": {
@@ -207,27 +278,15 @@
     "call_window": 8,
     "barge_in": false,
     "asr_url": "http://127.0.0.1:9881/v1/audio/transcriptions",
+    "asr_language": "auto",
     "screenshot": "always",
     "call_min_voiced": 0.5,
     "onset_voiced": 0.35,
     "max_tokens": 800,
-    "ref_context_seconds": 30,
-    "asr_language": "auto"
-  },
-  "player_watch": {
-    "enabled": false,
-    "cdp_port": 9222,
-    "poll_seconds": 1,
-    "fresh_seconds": 8,
-    "subtitle_window_seconds": 90,
-    "subtitle_cache_hours": 24,
-    "bili_cli": "bili",
-    "history_fallback": false,
-    "history_refresh_seconds": 15,
-    "history_max_age_minutes": 10
+    "ref_context_seconds": 30
   },
   "video_watch": {
-    "enabled": false,
+    "enabled": true,
     "poll_seconds": 2.0,
     "enter_min_seconds": 90,
     "audio_threshold": 0.004,
@@ -238,7 +297,6 @@
     "away_grace_seconds": 300,
     "paused_grace_seconds": 600,
     "paused_away_grace_seconds": 300,
-    "asr_chunk_seconds": 8,
     "asr_url": "http://127.0.0.1:9881/v1/audio/transcriptions",
     "asr_min_cjk_ratio": 0.25,
     "ocr_interval_seconds": 2.0,
@@ -246,11 +304,12 @@
     "ocr_bottom_ratio": 0.34,
     "transcript_keep": 12,
     "loopback_device": "",
-    "subtitle_ocr": false,
+    "subtitle_ocr": true,
+    "asr_chunk_seconds": 8,
     "switch_seconds": 20,
     "game_takeover_seconds": 90,
     "min_video_seconds": 120,
-    "tab_audio_enabled": false,
+    "tab_audio_enabled": true,
     "asr_language": "auto"
   },
   "soften_self_recognition": true,
@@ -262,21 +321,13 @@
   "vision_context_entries": 6,
   "vision_context_budget_chars": 600,
   "vision_context_item_chars": 90,
-  "vision_markers": [
-    "截图",
-    "识屏",
-    "屏幕",
-    "框选",
-    "画面",
-    "image_url"
-  ],
   "divination_voice": {
-    "enabled": false,
+    "enabled": true,
     "max_line_age_seconds": 90,
     "dedupe_minutes": 60
   },
   "look_guard": {
-    "enabled": false,
+    "enabled": true,
     "idle_minutes": 5,
     "check_seconds": 30,
     "helper_port": 9893
@@ -287,19 +338,31 @@
   "watch_focus": true,
   "see_howto": true,
   "title_learner": {
-    "enabled": false,
+    "enabled": true,
     "interval_seconds": 60,
     "min_checks": 2,
     "cooldown_minutes": 360
   },
   "mode_lock_minutes": 5,
   "game_watch": {
-    "enabled": false,
+    "enabled": true,
     "poll_seconds": 5,
     "enter_seconds": 90,
     "away_grace_seconds": 180,
     "game_apps": [],
     "switch_seconds": 20
+  },
+  "player_watch": {
+    "enabled": true,
+    "cdp_port": 9222,
+    "poll_seconds": 1,
+    "fresh_seconds": 8,
+    "subtitle_window_seconds": 90,
+    "subtitle_cache_hours": 24,
+    "bili_cli": "bili",
+    "history_fallback": true,
+    "history_refresh_seconds": 15,
+    "history_max_age_minutes": 10
   },
   "skip_black_frames": true,
   "vision_black_ratio": 0.92,
@@ -307,10 +370,10 @@
   "fix_black_request_image": true,
   "mode_feedback": true,
   "lore": {
-    "enabled": false,
+    "enabled": true,
     "dir": "lore",
-    "auto_learn": false,
-    "prebuild": false,
+    "auto_learn": true,
+    "prebuild": true,
     "poll_seconds": 45,
     "cooldown_minutes": 720,
     "refresh_days": 30,
@@ -321,17 +384,17 @@
     "model": "deepseek-flash",
     "summarize_max_tokens": 2400,
     "moegirl": {
-      "enabled": false,
+      "enabled": true,
       "max_chars": 12000
     },
     "bili": {
-      "enabled": false,
+      "enabled": true,
       "videos": 3,
       "max_chars": 2400,
       "timeout": 150
     },
     "progress": {
-      "enabled": false,
+      "enabled": true,
       "minutes": 30,
       "min_rows": 2,
       "window_minutes": 40,
@@ -340,112 +403,50 @@
     }
   },
   "facts": {
-    "enabled": false,
+    "enabled": true,
     "path": "facts.jsonl",
     "max_age_hours": 168,
     "max_items": 300,
     "inject_items": 3
   },
   "game_versions": {
-    "enabled": false,
+    "enabled": true,
     "check_minutes": 360
   },
   "bili_previews": {
-    "enabled": false,
+    "enabled": true,
     "hour": 11,
     "minute": 30
   },
   "anime_resolve_seconds": 10,
   "asr_guard": {
-    "enabled": false,
+    "enabled": true,
     "check_seconds": 20,
     "relaunch_cooldown_seconds": 120,
     "port": 9881,
     "launch": {
       "python": "",
       "script": "",
-      "args": [],
+      "args": [
+        "--port",
+        "9881",
+        "--engine",
+        "auto",
+        "--sv-device",
+        "cpu"
+      ],
       "workdir": "",
       "stdout": "",
       "stderr": ""
     }
   },
-  "chat_thinking": "low",
-  "presence": {
-    "enabled": false,
-    "beat_seconds": 120,
-    "min_gap": 40,
-    "max_gap": 240,
-    "mutter": false,
-    "actions": false,
-    "volume": 0.92,
-    "afterglow_chance": 0.6,
-    "afterglow_min": 45,
-    "afterglow_max": 75,
-    "action_min_gap": 16,
-    "action_max_gap": 36
-  },
-  "game_result": {
-    "enabled": false,
-    "interval": 3.0,
-    "cooldown": 90,
-    "region": [
-      0.15,
-      0.45,
-      0.85,
-      0.92
-    ],
-    "death": [
-      "战斗失败",
-      "挑战失败",
-      "队伍全灭",
-      "复苏",
-      "重新挑战"
-    ],
-    "win": [
-      "挑战成功",
-      "战斗胜利",
-      "获得奖励",
-      "结算"
-    ]
-  },
-  "care": {
-    "enabled": false,
-    "water_minutes": 60,
-    "stand_minutes": 70,
-    "eyes_minutes": 45,
-    "max_per_day": 8
-  },
-  "diary": {
-    "enabled": false,
-    "hour": 23,
-    "minute": 0,
-    "min_rows": 5
-  },
-  "selfplay": {
-    "enabled": false,
-    "interval_minutes": 8,
-    "max_per_hour": 4,
-    "quiet_hours": [
-      0,
-      7
-    ],
-    "home": "",
-    "allow_input": false,
-    "allow_open": {},
-    "allow_url": [],
-    "goal": "去B站搜一下鲸鱼视频，看到什么就记一句",
-    "minutes": 25,
-    "watch_dwell_min_seconds": 25,
-    "watch_dwell_max_seconds": 75,
-    "watch_dwell_ratio": 0.35
-  },
   "learn_cooldown_minutes": 30,
+  "chat_thinking": "low",
   "room": {
-    "enabled": false,
+    "enabled": true,
     "home": "",
-    "state_dir": "room_state",
-    "daily": false,
+    "state_dir": "",
+    "daily": true,
     "day_start_hour": 5,
     "quiet_hours": [
       23,
@@ -454,5 +455,20 @@
     "first_delay_seconds": 60,
     "visit_seconds": 180,
     "max_actions": 6
-  }
+  },
+  "model": "deepseek-flash",
+  "chat_screen_look": true,
+  "inject_vision_context": true,
+  "mouse_look": {
+    "enabled": true,
+    "cooldown_seconds": 3
+  },
+  "vision_markers": [
+    "截图",
+    "识屏",
+    "屏幕",
+    "框选",
+    "画面",
+    "image_url"
+  ]
 }

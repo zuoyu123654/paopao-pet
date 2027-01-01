@@ -4,8 +4,9 @@
 > <https://github.com/zuoyu123654/paopao-pet>
 >
 > **先看给 AI 的总手册：[../AI-SETUP.md](../AI-SETUP.md)。** 本仓库的 `config.example.json`
-> 默认所有可选模块和语音都关闭；语音先问用户在六种（edge / sapi / doubao / mimo /
-> gpt-sovits / custom）里选一个，再启用。本文件偏模块说明，默认值以 `AI-SETUP.md` 和模板为准。
+> 按作者当前：TTS 开着（`gpt-sovits`）；`voice.enabled`（麦克风）、`host.enabled`（直播助手）、
+> `vision.enabled`、`selfplay.enabled` 关；其他现有模块开。要换语音引擎先让用户在六种
+> （edge / sapi / doubao / mimo / gpt-sovits / custom）里选。本文件偏模块说明，默认值以 `AI-SETUP.md` 和模板为准。
 
 > 她和老大之间的那条通道。
 > 给闭源的桌面桌宠「泡泡」装上自己的声音、眼睛和记性：本地跑，`127.0.0.1:9888`，OpenAI 兼容。
@@ -41,7 +42,7 @@
   热键 `Ctrl+Alt+B`。一条回多少字在 `config.json` 的 `host.reply_max_chars`
   （默认 60，连叫的观众名一起算；超了会断在句末）。
 - **欢迎进场**：有人进直播间就招呼一句——纯欢迎、顺口问一句、或者介绍一下自己/我们正在干嘛，
-三种轮换。托盘「直播设置 → 欢迎进场（新观众）」勾选，`host.welcome`（本仓库默认关，要迎再开）、
+三种轮换。托盘「直播设置 → 欢迎进场（新观众）」勾选；`host.welcome` 当前开着，但 `host.enabled` 默认关（直播助手要打开才连）、
   `host.welcome_min_gap`（默认 45 秒一次，同一个人 15 分钟内只迎一次）。
 - **头顶气泡**：用桌宠那套气泡显示（默认挂 10 秒）；开 `bubble.capture_window` 会多一个全屏透明采集窗
   **`泡泡气泡（全屏）`**，给 OBS/直播姬做窗口采集。
@@ -54,13 +55,14 @@
 git clone https://github.com/zuoyu123654/paopao-pet.git
 cd paopao-pet/gateway
 powershell -ExecutionPolicy Bypass -File .\install.ps1     # 建 .venv、装依赖、生成 config.json
-# 改 config.json：至少填本地 api_key / 上游模型；其余开关默认关，不要擅自打开
+# 改 config.json：至少填本地 api_key / 上游模型；开关按作者当前，别擅自更改
 .\start.ps1
 Invoke-WebRequest http://127.0.0.1:9888/doctor -UseBasicParsing
 ```
 
 如果用的是底座版聊天窗，把 provider `base_url` 改成 `http://127.0.0.1:9888`，并关掉桌宠自带的聊天语音；
-本仓库的 `pet/` 自建壳直接走网关。语音默认关闭，启用前先问用户六选一。
+本仓库的 `pet/` 自建壳直接走网关。TTS 朗读默认开着（GPT-SoVITS 泡泡音色）；麦克风语音模式默认关。
+换引擎/换人格前先问用户六选一。
 
 用本地 GPT-SoVITS 的话，**先打 `gsv_patches/` 里两个补丁**（不打会第一句卡、并发崩），
 步骤见 [`gsv_patches/README-FOR-AI.md`](gsv_patches/README-FOR-AI.md)。
@@ -134,7 +136,7 @@ powershell -ExecutionPolicy Bypass -File .\update.ps1
 
 详细部署手册：[`README-FOR-AI.md`](README-FOR-AI.md)（给 AI 看的，一步步带）。
 想看「这一轮到底改了什么、怎么复现」，直接翻
-[`docs/桌宠语音与网关-SETUP-FOR-AI.md`](docs/桌宠语音与网关-SETUP-FOR-AI.md) 的 **§0.1 一页复现清单**。
+[`../docs/DEVLOG-FOR-AI.md`](../docs/DEVLOG-FOR-AI.md)（原《总装手册》脱敏参考版）。
 
 ## 配套
 

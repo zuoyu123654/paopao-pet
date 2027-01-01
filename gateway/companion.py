@@ -33,7 +33,7 @@ class DiaryKeeper(threading.Thread):
         conf = cfg.get("diary") or {}
         self.cfg = cfg
         self.gateway = gateway
-        self.enabled = bool(conf.get("enabled", False))
+        self.enabled = bool(conf.get("enabled", True))
         self.hour = max(0, min(23, int(conf.get("hour", 23))))
         self.minute = max(0, min(59, int(conf.get("minute", 30))))
         self.min_rows = max(3, int(conf.get("min_rows", 5)))

@@ -45,7 +45,7 @@ class GameResultWatcher(threading.Thread):
         conf = cfg.get("game_result") or {}
         self.cfg = cfg
         self.gateway = gateway
-        self.enabled = bool(conf.get("enabled", False))
+        self.enabled = bool(conf.get("enabled", True))
         self.interval = max(1.0, float(conf.get("interval", 3.0)))
         self.cooldown = max(10.0, float(conf.get("cooldown", 90)))
         self.region = conf.get("region") or [0.15, 0.45, 0.85, 0.92]
@@ -141,7 +141,7 @@ class Presence(threading.Thread):
         conf = cfg.get("presence") or {}
         self.cfg = cfg
         self.gateway = gateway
-        self.enabled = bool(conf.get("enabled", False))
+        self.enabled = bool(conf.get("enabled", True))
         self.beat = max(20.0, float(conf.get("beat_seconds", 120)))
         self.min_gap = max(10.0, float(conf.get("min_gap", 40)))
         self.max_gap = max(self.beat, float(conf.get("max_gap", 240)))
@@ -154,7 +154,7 @@ class Presence(threading.Thread):
         self.afterglow_max = max(self.afterglow_min, float(conf.get("afterglow_max", 75)))
         self._afterglow: dict = {}
         care = cfg.get("care") or {}
-        self.care_on = bool(care.get("enabled", False))
+        self.care_on = bool(care.get("enabled", True))
         self.care_water = max(20.0, float(care.get("water_minutes", 60))) * 60
         self.care_stand = max(20.0, float(care.get("stand_minutes", 70))) * 60
         self.care_eyes = max(15.0, float(care.get("eyes_minutes", 45))) * 60

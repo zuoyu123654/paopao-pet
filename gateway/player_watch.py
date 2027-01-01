@@ -58,7 +58,7 @@ class PlayerWatch(threading.Thread):
         conf = cfg.get("player_watch") or {}
         self.cfg = cfg
         self.gateway = gateway
-        self.enabled = bool(conf.get("enabled", False))
+        self.enabled = bool(conf.get("enabled", True))
         self.port = int(conf.get("cdp_port", 9222))
         self.poll = max(0.5, float(conf.get("poll_seconds", 1.0)))
         self.fresh = float(conf.get("fresh_seconds", 8))

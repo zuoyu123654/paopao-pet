@@ -41,7 +41,7 @@ class BubbleBridge:
     def __init__(self, cfg: dict):
         conf = cfg.get("bubble") or {}
         self.cfg_tts = cfg.get("tts") or {}
-        self.enabled = bool(conf.get("enabled", False))
+        self.enabled = bool(conf.get("enabled", True))
         # 2026-11-22：气泡现在由新桌宠自己画，这里只需要它那块托盘图标。
         # tray_only = 小工照起（托盘在它里面），但不再弹浮层气泡。
         self.tray_only = bool(conf.get("tray_only", False))
