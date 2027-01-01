@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "note": "开场问候的动画候选与预存语音。运行时只播 audio/*.wav，不在开场现场合成。",
+ "animations": [
+  "出场问好",
+  "出场问好-元气挥手",
+  "出场问好-提裙行礼",
+  "出场问好-探头惊喜",
+  "女仆屈膝礼仪",
+  "轻快摇摆舞",
+  "优雅女仆舞",
+  "得意炫耀转圈"
+ ],
+ "voices": [
+  {"id": "away_01", "slot": "away", "text": "好久不见呀老大！本鲸鱼娘可想你啦～", "file": "audio/away_01.wav"},
+  {"id": "away_02", "slot": "away", "text": "老大——好久不见！本鲸鱼娘的尾巴都快想得打结啦～", "file": "audio/away_02.wav"},
+  {"id": "away_03", "slot": "away", "text": "可算把你盼回来啦！本鲸鱼娘还给你留着位子呢～", "file": "audio/away_03.wav"},
+  {"id": "away_04", "slot": "away", "text": "好久不见呀老大！我都快把星星数完啦～", "file": "audio/away_04.wav"},
+  {"id": "morning_01", "slot": "morning", "text": "早上好，老大！新的一天也要好好吃饭呀～", "file": "audio/morning_01.wav"},
+  {"id": "morning_02", "slot": "morning", "text": "早上好呀老大！本鲸鱼娘已经在这儿等你啦～", "file": "audio/morning_02.wav"},
+  {"id": "morning_03", "slot": "morning", "text": "早呀老大！先喝口水，今天也慢慢来～", "file": "audio/morning_03.wav"},
+  {"id": "morning_04", "slot": "morning", "text": "老大早安！本鲸鱼娘的尾巴已经摇醒啦～", "file": "audio/morning_04.wav"},
+  {"id": "noon_01", "slot": "noon", "text": "中午好，老大！午饭吃了没？别饿着自己呀～", "file": "audio/noon_01.wav"},
+  {"id": "noon_02", "slot": "noon", "text": "中午好呀老大！本鲸鱼娘都闻到饭香了～", "file": "audio/noon_02.wav"},
+  {"id": "noon_03", "slot": "noon", "text": "到中午啦老大！今天想吃点什么好的呀？", "file": "audio/noon_03.wav"},
+  {"id": "noon_04", "slot": "noon", "text": "午安呀老大！忙了一上午，快歇歇吃口热乎的～", "file": "audio/noon_04.wav"},
+  {"id": "afternoon_01", "slot": "afternoon", "text": "下午好，老大！本鲸鱼娘在这儿陪你呢～", "file": "audio/afternoon_01.wav"},
+  {"id": "afternoon_02", "slot": "afternoon", "text": "下午好呀老大！喝口水歇一会儿吧～", "file": "audio/afternoon_02.wav"},
+  {"id": "afternoon_03", "slot": "afternoon", "text": "老大下午好！本鲸鱼娘陪你一起摸会儿鱼～", "file": "audio/afternoon_03.wav"},
+  {"id": "afternoon_04", "slot": "afternoon", "text": "下午好呀！累了就伸个懒腰，歇一歇吧～", "file": "audio/afternoon_04.wav"},
+  {"id": "evening_01", "slot": "evening", "text": "晚上好，老大！今天辛苦啦～", "file": "audio/evening_01.wav"},
+  {"id": "evening_02", "slot": "evening", "text": "晚上好呀老大！忙完了就早点歇着吧～", "file": "audio/evening_02.wav"},
+  {"id": "evening_03", "slot": "evening", "text": "晚上好呀老大！今天有没有好好吃饭呀？", "file": "audio/evening_03.wav"},
+  {"id": "evening_04", "slot": "evening", "text": "晚上好老大！月亮都出来了，今天也辛苦你啦～", "file": "audio/evening_04.wav"},
+  {"id": "late_01", "slot": "late", "text": "这么晚还没睡呀老大？本鲸鱼娘陪你一会儿～", "file": "audio/late_01.wav"},
+  {"id": "late_02", "slot": "late", "text": "夜深啦，老大。本鲸鱼娘都开始打哈欠了～", "file": "audio/late_02.wav"},
+  {"id": "late_03", "slot": "late", "text": "还没睡呀老大？本鲸鱼娘把尾巴借你靠一会儿～", "file": "audio/late_03.wav"},
+  {"id": "late_04", "slot": "late", "text": "夜深啦老大，别熬太晚，明天本鲸鱼娘还要见你呢～", "file": "audio/late_04.wav"}
+ ]
+}

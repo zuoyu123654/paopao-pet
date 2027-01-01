@@ -1,0 +1,1257 @@
+{
+  "测试点按钮": {
+    "say_start": "试一下点按钮",
+    "steps": [
+      {
+        "focus": "点我测试"
+      },
+      {
+        "click_text": [
+          "开始匹配"
+        ],
+        "timeout": 12
+      },
+      {
+        "say": "点完了"
+      }
+    ]
+  },
+  "打一把": {
+    "say_start": "来了来了，帮你点匹配",
+    "steps": [
+      {
+        "focus": ""
+      },
+      {
+        "click_text": [
+          "开始匹配",
+          "开始对局",
+          "快速匹配",
+          "匹配"
+        ],
+        "timeout": 8
+      },
+      {
+        "wait_text": [
+          "准备",
+          "接受",
+          "确认"
+        ],
+        "timeout": 5400,
+        "interval": 25,
+        "say": "匹配到了，点准备",
+        "on_timeout": [
+          {
+            "say": "等了一个半小时还没匹配上，我先帮你取消排队"
+          },
+          {
+            "click_text": [
+              "取消匹配",
+              "取消排队",
+              "停止匹配",
+              "取消"
+            ],
+            "timeout": 10
+          },
+          {
+            "say": "取消好了，不排了"
+          },
+          {
+            "stop": true
+          }
+        ]
+      },
+      {
+        "click_text": [
+          "准备",
+          "接受",
+          "确认"
+        ],
+        "timeout": 8
+      },
+      {
+        "say": "准备完了，放心打"
+      }
+    ]
+  },
+  "抽十连": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.15
+      },
+      {
+        "warp_guard": true
+      },
+      {
+        "click_text": [
+          "跃迁10次",
+          "祈愿10次",
+          "祈愿十次",
+          "调频10次",
+          "掷骰10次",
+          "掷骰十次",
+          "十连祈愿",
+          "十连",
+          "×10"
+        ],
+        "timeout": 25
+      },
+      {
+        "say": "抽了，数数出了啥"
+      },
+      {
+        "sleep": 0.25
+      },
+      {
+        "click_text": [
+          "确认",
+          "确定"
+        ],
+        "timeout": 1.2,
+        "optional": true
+      }
+    ]
+  },
+  "切卡池": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "绝区零"
+      },
+      {
+        "sleep": 0.8
+      },
+      {
+        "pad_menu": "调频"
+      },
+      {
+        "sleep": 1.2
+      },
+      {
+        "pad_banner": {
+          "kind": "{kind}",
+          "name": "{name}",
+          "slot": "{slot}",
+          "next": "{next}"
+        }
+      },
+      {
+        "sleep": 0.8
+      },
+      {
+        "say": "切到{kind}池了"
+      }
+    ]
+  },
+  "抽十连_绝区零_卡池": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "绝区零"
+      },
+      {
+        "sleep": 0.8
+      },
+      {
+        "pad_menu": "调频"
+      },
+      {
+        "sleep": 1.5
+      },
+      {
+        "pad_banner": {
+          "kind": "{kind}",
+          "name": "{name}",
+          "slot": "{slot}",
+          "next": "{next}"
+        }
+      },
+      {
+        "sleep": 1.2
+      },
+      {
+        "pull": true
+      },
+      {
+        "say": "抽了，要跳过就说「跳过」"
+      }
+    ]
+  },
+  "抽十连_绝区零": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "绝区零"
+      },
+      {
+        "sleep": 0.8
+      },
+      {
+        "pad_menu": "调频"
+      },
+      {
+        "sleep": 1.2
+      },
+      {
+        "pull": true
+      },
+      {
+        "say": "抽了，要跳过就说「跳过」"
+      }
+    ]
+  },
+  "跳过_绝区零": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "绝区零"
+      },
+      {
+        "sleep": 0.3
+      },
+      {
+        "skip_cutscene": true,
+        "say_fail": "现在没看到「跳过」（不在抽卡动画里）"
+      },
+      {
+        "say": "跳了"
+      }
+    ]
+  },
+  "确认_绝区零": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "绝区零"
+      },
+      {
+        "sleep": 0.3
+      },
+      {
+        "press_confirm": true,
+        "say_fail": "屏幕上没有要确认的东西"
+      },
+      {
+        "say": "收好了"
+      }
+    ]
+  },
+  "测试抽十连_绝区零": {
+    "say_start": "",
+    "steps": [
+      {
+        "focus": "绝区零"
+      },
+      {
+        "sleep": 0.6
+      },
+      {
+        "pull": {
+          "dry_run": true
+        }
+      },
+      {
+        "say": "演练完了：按 Y 看有没有动画/确认框，跳和确认都等老大的口令"
+      }
+    ]
+  },
+  "跳过_游戏": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.3
+      },
+      {
+        "skip_scene": true,
+        "say_fail": "没找到跳过，可能已经跳过了"
+      },
+      {
+        "say": "跳了"
+      }
+    ]
+  },
+  "随便点": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "sleep": 0.15
+      },
+      {
+        "random_click": 1
+      },
+      {
+        "say": "点了"
+      }
+    ]
+  },
+  "单抽": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.15
+      },
+      {
+        "warp_guard": true
+      },
+      {
+        "click_text": [
+          "跃迁1次",
+          "祈愿1次",
+          "调频1次",
+          "掷骰1次",
+          "单抽",
+          "×1"
+        ],
+        "timeout": 20
+      },
+      {
+        "say": "抽了一发"
+      },
+      {
+        "sleep": 0.25
+      },
+      {
+        "click_text": [
+          "确认",
+          "确定"
+        ],
+        "timeout": 1.2,
+        "optional": true
+      }
+    ]
+  },
+  "单抽_绝区零": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "绝区零"
+      },
+      {
+        "sleep": 0.8
+      },
+      {
+        "pad_menu": "调频"
+      },
+      {
+        "sleep": 1.2
+      },
+      {
+        "pad": "x",
+        "say_fail": "按 X 没反应（不在调频页？）"
+      },
+      {
+        "sleep": 1.2
+      },
+      {
+        "say": "抽了一发，要跳过就说「跳过」"
+      }
+    ]
+  },
+  "打开菜单_绝区零": {
+    "say_start": "",
+    "steps": [
+      {
+        "focus": "绝区零"
+      },
+      {
+        "sleep": 0.8
+      },
+      {
+        "pad_menu": "{item}"
+      },
+      {
+        "say": "打开了{item}"
+      }
+    ]
+  },
+  "打开菜单": {
+    "say_start": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "click_text": [
+          "{item}"
+        ],
+        "timeout": 3,
+        "optional": true
+      },
+      {
+        "key": "esc",
+        "scan": true,
+        "shot": true
+      },
+      {
+        "sleep": 1.2
+      },
+      {
+        "click_text": [
+          "{item}"
+        ],
+        "timeout": 8
+      },
+      {
+        "say": "打开了{item}"
+      }
+    ]
+  },
+  "关闭_游戏": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "close_or_esc": true
+      },
+      {
+        "sleep": 0.5
+      },
+      {
+        "say": "关了"
+      }
+    ]
+  },
+  "开始游戏": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.15
+      },
+      {
+        "start_game": true
+      },
+      {
+        "say": "点了"
+      }
+    ]
+  },
+  "抽十连_异环": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "nh_pull": true,
+        "say_fail": "看着不在抽弧盘界面（先开到弧盘研募那屏）"
+      },
+      {
+        "say": "抽了，数数出了啥"
+      }
+    ]
+  },
+  "打开抽卡界面_异环": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "nh_role": true,
+        "say_fail": "没打开手机菜单，没敢点"
+      },
+      {
+        "sleep": 0.9
+      },
+      {
+        "say": "到集市了"
+      }
+    ]
+  },
+  "切卡池_异环_角色": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "nh_banner": {
+          "index": "{index}",
+          "kind": "role"
+        },
+        "say_fail": "没切到卡池（先开到集市那屏）"
+      },
+      {
+        "sleep": 0.6
+      },
+      {
+        "say": "切到卡池{index}了"
+      }
+    ]
+  },
+  "切卡池_异环_弧盘": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "nh_banner": {
+          "index": "{index}",
+          "kind": "arc"
+        },
+        "say_fail": "没切到卡池（先开到弧盘研募那屏）"
+      },
+      {
+        "sleep": 0.6
+      },
+      {
+        "say": "切到卡池{index}了"
+      }
+    ]
+  },
+  "切卡池_异环": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "nh_switch": {
+          "name": "{name}",
+          "index": "{index}",
+          "kind": "auto"
+        }
+      },
+      {
+        "sleep": 0.4
+      },
+      {
+        "say": "切好了"
+      }
+    ]
+  },
+  "打开弧盘界面_异环": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "nh_arc": true,
+        "say_fail": "认不出现在在哪一页"
+      },
+      {
+        "sleep": 0.6
+      },
+      {
+        "nh_arc_shop": true
+      },
+      {
+        "sleep": 0.6
+      },
+      {
+        "say": "到弧盘研募了"
+      }
+    ]
+  },
+  "抽卡_异环_角色": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "nh_roll": true
+      },
+      {
+        "sleep": 0.6
+      },
+      {
+        "nh_roll_pull": {
+          "times": "{times}"
+        }
+      },
+      {
+        "sleep": 1.2
+      },
+      {
+        "click_text": [
+          "确认",
+          "確定",
+          "确定"
+        ],
+        "timeout": 5,
+        "optional": true
+      },
+      {
+        "sleep": 1.5
+      },
+      {
+        "say": "抽了"
+      }
+    ]
+  },
+  "抽卡_异环": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "nh_pull_route": {
+          "times": "{times}"
+        }
+      },
+      {
+        "sleep": 0.8
+      },
+      {
+        "nh_pull_finish": {
+          "times": "{times}"
+        }
+      },
+      {
+        "sleep": 1.2
+      },
+      {
+        "click_text": [
+          "确认",
+          "確定",
+          "确定"
+        ],
+        "timeout": 5,
+        "optional": true
+      },
+      {
+        "sleep": 1.5
+      },
+      {
+        "say": "抽了"
+      }
+    ]
+  },
+  "切卡池_原神": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "gi_cut": {
+          "pool": "{pool}",
+          "name": "{name}",
+          "index": "{index}",
+          "next": "{next}"
+        },
+        "say_fail": "没切成"
+      },
+      {
+        "say": "切好了"
+      }
+    ]
+  },
+  "定轨_原神": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "gi_epi_open": true,
+        "say_fail": "没找到「神铸定轨」按钮"
+      },
+      {
+        "sleep": 0.8
+      },
+      {
+        "gi_epi": {
+          "which": "{which}"
+        },
+        "say_fail": "定轨界面没开"
+      },
+      {
+        "sleep": 0.8
+      },
+      {
+        "gi_epi_ok": true
+      },
+      {
+        "say": "定好了"
+      }
+    ]
+  },
+  "点定轨_原神": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "gi_epi": {
+          "which": 0
+        },
+        "say_fail": "没找到「神铸定轨」按钮"
+      },
+      {
+        "say": "定轨界面开了"
+      }
+    ]
+  },
+  "取消定轨_原神": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "gi_epi_open": true
+      },
+      {
+        "sleep": 0.9
+      },
+      {
+        "gi_epi_cancel": true,
+        "say_fail": "没找到「取消定轨」（定轨界面没开？）"
+      },
+      {
+        "sleep": 1.0
+      },
+      {
+        "gi_epi_cancel_ok": true
+      },
+      {
+        "sleep": 0.8
+      },
+      {
+        "say": "取消了"
+      }
+    ]
+  },
+  "切卡池_星铁": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "hsr_cut": {
+          "index": "{index}",
+          "kind": "{kind}",
+          "name": "{name}",
+          "next": "{next}"
+        },
+        "say_fail": "没切成"
+      },
+      {
+        "sleep": 0.35
+      },
+      {
+        "hsr_check": {
+          "index": "{index}",
+          "kind": "{kind}",
+          "name": "{name}"
+        }
+      },
+      {
+        "say": "切好了"
+      }
+    ]
+  },
+  "打开抽卡界面_蓝色星原": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "lp_here": true
+      },
+      {
+        "lp_key": "f3"
+      },
+      {
+        "sleep": 1.5
+      },
+      {
+        "lp_wait": true,
+        "say_fail": "没打开观测界面"
+      },
+      {
+        "say": "到观测界面了"
+      }
+    ]
+  },
+  "切卡池_蓝色星原": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "lp_start": {
+          "index": "{index}",
+          "kind": "{kind}",
+          "name": "{name}",
+          "next": "{next}"
+        },
+        "say_fail": "没切成（先打开观测界面）"
+      },
+      {
+        "lp_after": true
+      },
+      {
+        "say": "切好了"
+      }
+    ]
+  },
+  "抽十连_蓝色星原": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "click_text": [
+          "观测十次"
+        ],
+        "timeout": 10,
+        "say_fail": "没找到「观测十次」（先开到观测界面）"
+      },
+      {
+        "sleep": 1.8
+      },
+      {
+        "click_text": [
+          "确认",
+          "确定"
+        ],
+        "timeout": 4,
+        "optional": true
+      },
+      {
+        "sleep": 0.4
+      },
+      {
+        "say": "抽了，要跳过就说「跳过」"
+      }
+    ]
+  },
+  "单抽_蓝色星原": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "click_text": [
+          "观测一次"
+        ],
+        "timeout": 10,
+        "say_fail": "没找到「观测一次」（先开到观测界面）"
+      },
+      {
+        "sleep": 1.8
+      },
+      {
+        "click_text": [
+          "确认",
+          "确定"
+        ],
+        "timeout": 4,
+        "optional": true
+      },
+      {
+        "sleep": 0.4
+      },
+      {
+        "say": "抽了一发"
+      }
+    ]
+  },
+  "打开菜单_蓝色星原": {
+    "say_start": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "lp_menu": "{item}",
+        "say_fail": "菜单里没找到"
+      },
+      {
+        "say": "打开了{item}"
+      }
+    ]
+  },
+  "联动卡池_星铁": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "hsr_period": {
+          "period": "{period}"
+        }
+      },
+      {
+        "sleep": 0.35
+      },
+      {
+        "hsr_cut": {
+          "index": "{index}",
+          "kind": "",
+          "name": ""
+        }
+      },
+      {
+        "sleep": 0.35
+      },
+      {
+        "say": "切好了"
+      }
+    ]
+  },
+  "跳过_蓝色星原": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "{game}"
+      },
+      {
+        "sleep": 0.3
+      },
+      {
+        "lp_skip": true,
+        "say_fail": "现在没看到跳过按钮（不在抽卡演出里）"
+      },
+      {
+        "say": "跳了"
+      }
+    ]
+  },
+  "打开抽卡界面_星布谷地": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "星布谷地"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "key": "f3",
+        "scan": true
+      },
+      {
+        "sleep": 1.6
+      },
+      {
+        "say": "到唤舟界面了"
+      }
+    ]
+  },
+  "切卡池_星布谷地": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "星布谷地"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "sv_start": {
+          "index": "{index}",
+          "name": "{name}",
+          "next": "{next}",
+          "kind": "{kind}"
+        },
+        "say_fail": "没切成"
+      },
+      {
+        "sv_after": true
+      },
+      {
+        "say": "切好了"
+      }
+    ]
+  },
+  "抽十连_星布谷地": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "星布谷地"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "click_text": [
+          "唤舟10次",
+          "奇造10次"
+        ],
+        "timeout": 10,
+        "say_fail": "没找到「唤舟10次」（先开到唤舟界面）"
+      },
+      {
+        "sleep": 1.2
+      },
+      {
+        "sv_confirm": true,
+        "say_fail": "没有确认弹窗（可能海哨够）"
+      },
+      {
+        "sleep": 0.5
+      },
+      {
+        "say": "抽了，要跳过就说「跳过」"
+      }
+    ]
+  },
+  "单抽_星布谷地": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "星布谷地"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "click_text": [
+          "唤舟1次",
+          "奇造1次"
+        ],
+        "timeout": 10,
+        "say_fail": "没找到「唤舟1次」（先开到唤舟界面）"
+      },
+      {
+        "sleep": 1.2
+      },
+      {
+        "sv_confirm": true,
+        "say_fail": "没有确认弹窗（可能海哨够）"
+      },
+      {
+        "sleep": 0.5
+      },
+      {
+        "say": "抽了一发"
+      }
+    ]
+  },
+  "关闭_星布谷地": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "星布谷地"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "sv_result_ok": true,
+        "say_fail": "不在结果页（唤舟页面右上角那个叉也能关）"
+      },
+      {
+        "sleep": 0.6
+      },
+      {
+        "say": "关了"
+      }
+    ]
+  },
+  "跳过_星布谷地": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "星布谷地"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "click_text": [
+          "跳过"
+        ],
+        "timeout": 5,
+        "say_fail": "没看到「跳过」（不在抽卡演出里）"
+      },
+      {
+        "sleep": 0.6
+      },
+      {
+        "say": "跳了"
+      }
+    ]
+  },
+  "打开聊天_星布谷地": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "星布谷地"
+      },
+      {
+        "sleep": 0.3
+      },
+      {
+        "key": "enter",
+        "scan": true
+      },
+      {
+        "sleep": 1.0
+      },
+      {
+        "say": "聊天框开好了"
+      }
+    ]
+  },
+  "聊天发言_星布谷地": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "星布谷地"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "sv_say": "{text}",
+        "say_fail": "没发出去"
+      },
+      {
+        "sleep": 0.4
+      },
+      {
+        "say": "说了"
+      }
+    ]
+  },
+  "退出点单_星布谷地": {
+    "say_start": "",
+    "say_done": "",
+    "steps": [
+      {
+        "focus": "星布谷地"
+      },
+      {
+        "sleep": 0.2
+      },
+      {
+        "sv_escape_order": true
+      },
+      {
+        "sleep": 0.4
+      },
+      {
+        "say": "不点啦，走人"
+      }
+    ]
+  }
+}

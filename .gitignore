@@ -1,0 +1,52 @@
+# 运行密钥/配置
+config.json
+config.*.json
+**/credential.json
+**/owner.json
+*.pem
+**/.env
+
+# 运行日志/状态
+logs/
+**/logs/
+/gateway/audio/
+room_state/
+**/room_state/
+state/
+**/state/
+ledger.jsonl
+facts.jsonl
+*.log
+*.pid
+_webgame_selfcheck.txt
+
+# 游戏/聊天存档
+game_achievements.json
+web_saves.json
+text_game_saves.json
+quick_chat_history.json
+sv_chat_log.json
+sv_mail_memory.json
+sv_mail_log.json
+train_chat_log.json
+train_chat_both_log.json
+train_chat_hanabi_log.json
+open_greeting.json
+state.json
+rice_feed.json
+
+# 开发产物
+**/__pycache__/
+*.pyc
+*.pyo
+_diag/
+**/_diag/
+**/_edge_profile/
+*.bak*
+_nostart/
+startup_disabled/
+
+# 模型权重（声音/本地模型不在仓库）
+**/*.model
+**/*.pth
+**/*.index

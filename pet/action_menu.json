@@ -1,0 +1,765 @@
+{
+ "version": 1,
+ "label": "动作",
+ "categories": [
+  {
+   "name": "待机",
+   "items": [
+    {
+     "act": "idle",
+     "name": "待机呼吸休闲"
+    },
+    {
+     "act": "random",
+     "name": "出场问好"
+    },
+    {
+     "act": "random",
+     "name": "出场问好-元气挥手"
+    },
+    {
+     "act": "random",
+     "name": "出场问好-探头惊喜"
+    },
+    {
+     "act": "random",
+     "name": "出场问好-提裙行礼"
+    },
+    {
+     "act": "random",
+     "name": "女仆屈膝礼仪"
+    },
+    {
+     "act": "random",
+     "name": "原地小憩沉眠"
+    },
+    {
+     "act": "random",
+     "name": "盖被子睡"
+    },
+    {
+     "act": "random",
+     "name": "沙发打瞌睡"
+    },
+    {
+     "act": "random",
+     "name": "打瞌睡被惊醒"
+    },
+    {
+     "act": "random",
+     "name": "哈欠连天"
+    },
+    {
+     "act": "random",
+     "name": "超大伸懒腰"
+    }
+   ]
+  },
+  {
+   "name": "转向",
+   "items": [
+    {
+     "act": "turn",
+     "name": "东张西望"
+    }
+   ]
+  },
+  {
+   "name": "移动",
+   "items": [
+    {
+     "act": "move",
+     "name": "走路"
+    },
+    {
+     "act": "move",
+     "name": "漂浮踏步"
+    },
+    {
+     "act": "move",
+     "name": "左转奔跑"
+    },
+    {
+     "act": "move",
+     "name": "螃蟹走路"
+    }
+   ]
+  },
+  {
+   "name": "点击回应",
+   "items": [
+    {
+     "act": "click",
+     "name": "点击回应-元气挥手"
+    },
+    {
+     "act": "click",
+     "name": "点击回应-开心跃动"
+    },
+    {
+     "act": "click",
+     "name": "点击回应-害羞惊讶"
+    },
+    {
+     "act": "click",
+     "name": "点击回应-傲娇生气"
+    },
+    {
+     "act": "click",
+     "name": "点击回应-挠痒咯咯笑"
+    }
+   ]
+  },
+  {
+   "name": "互动操作",
+   "items": [
+    {
+     "act": "point",
+     "name": "点左边"
+    },
+    {
+     "act": "point",
+     "name": "点右边"
+    },
+    {
+     "act": "drag",
+     "name": "被鼠标拖拽悬空反馈"
+    }
+   ]
+  },
+  {
+   "name": "情绪反应",
+   "items": [
+    {
+     "act": "random",
+     "name": "被吓一跳"
+    },
+    {
+     "act": "random",
+     "name": "被雨淋"
+    },
+    {
+     "act": "random",
+     "name": "打嗝不停"
+    },
+    {
+     "act": "random",
+     "name": "打滚-原地"
+    },
+    {
+     "act": "random",
+     "name": "得意炫耀转圈"
+    },
+    {
+     "act": "random",
+     "name": "尴尬抠手指"
+    },
+    {
+     "act": "random",
+     "name": "感动抹泪"
+    },
+    {
+     "act": "random",
+     "name": "害羞捂脸偷看"
+    },
+    {
+     "act": "random",
+     "name": "紧张搓手抖"
+    },
+    {
+     "act": "random",
+     "name": "惊讶下巴掉"
+    },
+    {
+     "act": "random",
+     "name": "狂喜原地跳"
+    },
+    {
+     "act": "random",
+     "name": "生气鼓腮跺脚"
+    },
+    {
+     "act": "random",
+     "name": "无语扶额"
+    },
+    {
+     "act": "random",
+     "name": "心疼捂胸口"
+    },
+    {
+     "act": "random",
+     "name": "脚麻了"
+    },
+    {
+     "act": "random",
+     "name": "偷吃零食被抓住"
+    },
+    {
+     "act": "random",
+     "name": "用鲸鱼尾巴拍打地面"
+    }
+   ]
+  },
+  {
+   "name": "日常起居",
+   "items": [
+    {
+     "act": "random",
+     "name": "熬夜刷手机"
+    },
+    {
+     "act": "random",
+     "name": "照镜子"
+    },
+    {
+     "act": "random",
+     "name": "整体换装试色"
+    },
+    {
+     "act": "random",
+     "name": "晨间刷牙"
+    },
+    {
+     "act": "random",
+     "name": "洗脸"
+    },
+    {
+     "act": "random",
+     "name": "戴耳机听"
+    },
+    {
+     "act": "random",
+     "name": "撸猫"
+    },
+    {
+     "act": "random",
+     "name": "摇扇纳凉"
+    },
+    {
+     "act": "random",
+     "name": "敲木鱼祈福"
+    },
+    {
+     "act": "random",
+     "name": "拆礼物"
+    },
+    {
+     "act": "random",
+     "name": "递药和水"
+    },
+    {
+     "act": "random",
+     "name": "读星念"
+    },
+    {
+     "act": "random",
+     "name": "写星念"
+    },
+    {
+     "act": "random",
+     "name": "点赞花笺"
+    },
+    {
+     "act": "random",
+     "name": "收拾书桌"
+    },
+    {
+     "act": "random",
+     "name": "擦窗户"
+    },
+    {
+     "act": "random",
+     "name": "吸尘器吸地"
+    },
+    {
+     "act": "random",
+     "name": "洗碗"
+    },
+    {
+     "act": "random",
+     "name": "看屏幕"
+    },
+    {
+     "act": "random",
+     "name": "梳理鲸鱼尾巴"
+    }
+   ]
+  },
+  {
+   "name": "美食吃喝",
+   "items": [
+    {
+     "act": "random",
+     "name": "掰巧克力"
+    },
+    {
+     "act": "random",
+     "name": "剥橘子"
+    },
+    {
+     "act": "random",
+     "name": "吃Token"
+    },
+    {
+     "act": "random",
+     "name": "吃白饭"
+    },
+    {
+     "act": "random",
+     "name": "吃冰淇淋融化"
+    },
+    {
+     "act": "random",
+     "name": "吃大闸蟹"
+    },
+    {
+     "act": "random",
+     "name": "吃饺子"
+    },
+    {
+     "act": "random",
+     "name": "吃腊八粥"
+    },
+    {
+     "act": "random",
+     "name": "吃年糕"
+    },
+    {
+     "act": "random",
+     "name": "吃青团"
+    },
+    {
+     "act": "random",
+     "name": "吃汤圆"
+    },
+    {
+     "act": "random",
+     "name": "吃糖葫芦"
+    },
+    {
+     "act": "random",
+     "name": "吃晚餐"
+    },
+    {
+     "act": "random",
+     "name": "吃午餐"
+    },
+    {
+     "act": "random",
+     "name": "吃西瓜"
+    },
+    {
+     "act": "random",
+     "name": "吃早餐"
+    },
+    {
+     "act": "random",
+     "name": "吃长寿面"
+    },
+    {
+     "act": "random",
+     "name": "吃重阳糕"
+    },
+    {
+     "act": "random",
+     "name": "吃粽子"
+    },
+    {
+     "act": "random",
+     "name": "大口吃零食"
+    },
+    {
+     "act": "random",
+     "name": "举杯敬酒"
+    },
+    {
+     "act": "random",
+     "name": "烤饼干"
+    },
+    {
+     "act": "random",
+     "name": "切蛋糕"
+    },
+    {
+     "act": "random",
+     "name": "手冲咖啡"
+    },
+    {
+     "act": "random",
+     "name": "涮火锅"
+    },
+    {
+     "act": "random",
+     "name": "舔冰淇淋球"
+    },
+    {
+     "act": "random",
+     "name": "是啊，吃什么"
+    },
+    {
+     "act": "random",
+     "name": "雪克杯摇奶茶"
+    },
+    {
+     "act": "random",
+     "name": "煮泡面"
+    }
+   ]
+  },
+  {
+   "name": "讨白饭",
+   "items": [
+    {
+     "act": "random",
+     "name": "讨白饭-捧碗眼巴巴"
+    },
+    {
+     "act": "random",
+     "name": "讨白饭-敲碗催饭"
+    },
+    {
+     "act": "random",
+     "name": "讨白饭-星星眼拜托"
+    },
+    {
+     "act": "random",
+     "name": "讨白饭-饿得抱空碗"
+    },
+    {
+     "act": "random",
+     "name": "讨白饭-举碗欢呼"
+    }
+   ]
+  },
+  {
+   "name": "才艺运动",
+   "items": [
+    {
+     "act": "random",
+     "name": "唱歌-清唱"
+    },
+    {
+     "act": "random",
+     "name": "穿针乞巧"
+    },
+    {
+     "act": "random",
+     "name": "吹笛子"
+    },
+    {
+     "act": "random",
+     "name": "变鸽子"
+    },
+    {
+     "act": "random",
+     "name": "花艺师包花"
+    },
+    {
+     "act": "random",
+     "name": "可爱宅舞"
+    },
+    {
+     "act": "random",
+     "name": "魔术师变出花"
+    },
+    {
+     "act": "random",
+     "name": "凭空生花"
+    },
+    {
+     "act": "random",
+     "name": "扑克魔术"
+    },
+    {
+     "act": "random",
+     "name": "轻快摇摆舞"
+    },
+    {
+     "act": "random",
+     "name": "三球抛接"
+    },
+    {
+     "act": "random",
+     "name": "水彩作画"
+    },
+    {
+     "act": "random",
+     "name": "跳街舞"
+    },
+    {
+     "act": "random",
+     "name": "舞狮头"
+    },
+    {
+     "act": "random",
+     "name": "小幅度原地360度旋转展示"
+    },
+    {
+     "act": "random",
+     "name": "小提琴演奏"
+    },
+    {
+     "act": "random",
+     "name": "写毛笔字"
+    },
+    {
+     "act": "random",
+     "name": "优雅女仆舞"
+    },
+    {
+     "act": "random",
+     "name": "悠闲哼歌"
+    },
+    {
+     "act": "random",
+     "name": "中国功夫"
+    }
+   ]
+  },
+  {
+   "name": "游戏娱乐",
+   "items": [
+    {
+     "act": "random",
+     "name": "抽陀螺"
+    },
+    {
+     "act": "random",
+     "name": "吹气球"
+    },
+    {
+     "act": "random",
+     "name": "搭积木"
+    },
+    {
+     "act": "random",
+     "name": "打主机游戏"
+    },
+    {
+     "act": "random",
+     "name": "看恐怖片捂眼"
+    },
+    {
+     "act": "random",
+     "name": "拼拼图"
+    },
+    {
+     "act": "random",
+     "name": "玩水枪"
+    },
+    {
+     "act": "random",
+     "name": "玩游戏气急败坏"
+    },
+    {
+     "act": "random",
+     "name": "下五子棋"
+    },
+    {
+     "act": "random",
+     "name": "原地蹲下玩玩具汽车"
+    },
+    {
+     "act": "random",
+     "name": "原地敲击桌面互动"
+    },
+    {
+     "act": "random",
+     "name": "原地跳跃抓碎头顶物品"
+    },
+    {
+     "act": "random",
+     "name": "原地重力下蹲压缩"
+    },
+    {
+     "act": "random",
+     "name": "原地专心玩魔方"
+    },
+    {
+     "act": "random",
+     "name": "转笔"
+    },
+    {
+     "act": "random",
+     "name": "转魔方"
+    }
+   ]
+  },
+  {
+   "name": "户外节庆",
+   "items": [
+    {
+     "act": "random",
+     "name": "观星指认"
+    },
+    {
+     "act": "random",
+     "name": "被落叶淹没"
+    },
+    {
+     "act": "random",
+     "name": "插茱萸赏菊"
+    },
+    {
+     "act": "random",
+     "name": "荡秋千"
+    },
+    {
+     "act": "random",
+     "name": "钓鱼"
+    },
+    {
+     "act": "random",
+     "name": "堆雪人"
+    },
+    {
+     "act": "random",
+     "name": "放风筝"
+    },
+    {
+     "act": "random",
+     "name": "放河灯"
+    },
+    {
+     "act": "random",
+     "name": "放孔明灯"
+    },
+    {
+     "act": "random",
+     "name": "放烟花"
+    },
+    {
+     "act": "random",
+     "name": "收红包"
+    },
+    {
+     "act": "random",
+     "name": "讨糖南瓜灯"
+    },
+    {
+     "act": "random",
+     "name": "写福字"
+    },
+    {
+     "act": "random",
+     "name": "装点圣诞树"
+    },
+    {
+     "act": "random",
+     "name": "中秋赏月吃月饼"
+    }
+   ]
+  },
+  {
+   "name": "工作学习",
+   "items": [
+    {
+     "act": "random",
+     "name": "工作状态-垂头叹气冒汗"
+    },
+    {
+     "act": "random",
+     "name": "工作状态-忙碌点按"
+    },
+    {
+     "act": "random",
+     "name": "工作状态-清点归档"
+    },
+    {
+     "act": "random",
+     "name": "工作状态-雀跃庆祝"
+    },
+    {
+     "act": "random",
+     "name": "工作状态-思考冒泡"
+    },
+    {
+     "act": "random",
+     "name": "工作状态-原地踱步张望"
+    },
+    {
+     "act": "random",
+     "name": "写代码"
+    },
+    {
+     "act": "random",
+     "name": "轻快记录"
+    },
+    {
+     "act": "random",
+     "name": "看书"
+    },
+    {
+     "act": "random",
+     "name": "深度思考碎碎念"
+    }
+   ]
+  },
+  {
+   "name": "特别效果",
+   "items": [
+    {
+     "act": "random",
+     "name": "动物环绕"
+    },
+    {
+     "act": "random",
+     "name": "蝴蝶蜜蜂环绕头顶开花"
+    },
+    {
+     "act": "random",
+     "name": "鲸鱼吐泡泡特效"
+    },
+    {
+     "act": "random",
+     "name": "蓝鲸现世"
+    },
+    {
+     "act": "random",
+     "name": "萌化小幽灵"
+    }
+   ]
+  },
+  {
+   "name": "系统反馈",
+   "items": [
+    {
+     "act": "events",
+     "name": "余额-分文不剩"
+    },
+    {
+     "act": "events",
+     "name": "余额-数金皱眉"
+    },
+    {
+     "act": "events",
+     "name": "余额-袋空如洗"
+    },
+    {
+     "act": "events",
+     "name": "余额-金袋叮当"
+    },
+    {
+     "act": "events",
+     "name": "余额-钱袋如常"
+    },
+    {
+     "act": "events",
+     "name": "余额-钱袋满溢"
+    },
+    {
+     "act": "random",
+     "name": "碎碎念-擦桌碎碎念"
+    },
+    {
+     "act": "random",
+     "name": "碎碎念-对屏碎碎念"
+    },
+    {
+     "act": "random",
+     "name": "碎碎念-发呆碎碎念"
+    }
+   ]
+  }
+ ]
+}
