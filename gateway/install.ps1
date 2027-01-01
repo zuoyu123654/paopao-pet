@@ -38,7 +38,7 @@ Write-Host "== 3/5 装依赖（几分钟，PySide6 比较大）" -ForegroundColo
 Write-Host "== 4/5 生成配置" -ForegroundColor Cyan
 if (-not (Test-Path "$here\config.json")) {
     Copy-Item "$here\config.example.json" "$here\config.json"
-    Write-Host "  已生成 config.json（这是模板，必须改：api_key / 语音后端 / 参考音频）"
+    Write-Host "  已生成 config.json（可选模块和语音默认全关；先按 AI-SETUP.md 问用户，别擅自开语音）"
 } else {
     Write-Host "  config.json 已存在，没动它"
 }
@@ -56,7 +56,7 @@ if ($EdgeShortcut) {
 
 Write-Host ""
 Write-Host "装好了。下一步：" -ForegroundColor Green
-Write-Host "  1) 编辑 config.json：api_key、tts 段（后端和参考音频）、output_device 留空即可"
+Write-Host "  1) 编辑 config.json：至少填本地 api_key / 模型；语音、识屏等默认关，等用户选择"
 Write-Host "  2) 桌宠 → 设置 → 聊天 → provider 的 base_url 改成 http://127.0.0.1:9888"
 Write-Host "  3) 启动：.\start.ps1（或后台：powershell -File .\ensure_running.ps1）"
 Write-Host "  4) 验：Invoke-WebRequest http://127.0.0.1:9888/doctor -UseBasicParsing"

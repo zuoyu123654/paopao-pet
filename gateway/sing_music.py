@@ -29,7 +29,11 @@ VOICES_DIR = HOME / "voices"
 SETTINGS_FILE = HOME / "settings.json"
 NOW_FILE = HOME / "pet_now.json"
 STUDY_STATE_FILE = HOME / "study_native_state.json"
-PET_CMD_FILE = Path(os.environ.get("PAOPAO_PET_CMD") or r"D:\app1\paopao_pet\cmd.jsonl")
+PET_CMD_FILE = Path(
+    os.environ.get("PAOPAO_PET_CMD_FILE")
+    or os.environ.get("PAOPAO_PET_CMD")
+    or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                    "..", "pet", "cmd.jsonl")))
 
 OWNER = "paopao-webgame"       # pet_now.json 里标记是本小游戏在放，避免误停 DSH 唱歌插件
 LOCAL_OWNER = "paopao-pet-local"  # 2026-12-28：桌宠右键本地 MCI 在唱；网页只读跟随，不抢心跳

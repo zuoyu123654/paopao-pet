@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import tempfile
 import threading
@@ -19,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 # 模型目录：--models > 环境变量 > 本机默认位置
-DEFAULT_GSV = Path(r"D:\app1\GPT-SoVITS-v2pro-20250604-nvidia50\GPT-SoVITS-v2pro-20250604-nvidia50")
+DEFAULT_GSV = Path(os.environ.get("PAOPAO_GSV_DIR") or (Path.home() / "GPT-SoVITS"))
 ENGINE = "auto"
 WHISPER_MODEL = "small"
 MODELS: Path | None = None

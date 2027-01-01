@@ -28,7 +28,8 @@ import todo_book as TODO_BOOK
 log = logging.getLogger("selfplay")
 # 2026-12-27 统一记忆：自己玩/回房间做过的事也进同一本经历（内部记录，不等于向老大播报）
 try:
-    _MEMORY_DIR = r"D:\app1\paopao_memory"
+    _MEMORY_DIR = os.environ.get("PAOPAO_MEMORY_DIR") or os.path.abspath(
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "memory"))
     if _MEMORY_DIR not in sys.path:
         sys.path.insert(0, _MEMORY_DIR)
     import hub as LIFE_MEMORY
@@ -139,8 +140,8 @@ class SelfPlay(threading.Thread):
         self.todos = TODO_BOOK.TodoBook(self.home, self.state_dir)
         self.todo_id = 0          # 当前从房间待办里领的那条（0=没有）
         self._room_conf = rconf
-        self.room_enabled = bool(rconf.get("enabled", True))
-        self.room_daily_enabled = bool(rconf.get("daily", True))
+        self.room_enabled = bool(rconf.get("enabled", False))
+        self.room_daily_enabled = bool(rconf.get("daily", False))
         self._room_started_at = time.time()
         self._room_busy = False
         self._room_daily_file = os.path.join(self.state_dir, "room_daily.json")

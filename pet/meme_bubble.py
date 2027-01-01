@@ -20,7 +20,7 @@ import random
 import re
 from pathlib import Path
 
-ROOM_DIR = Path(os.environ.get("PAOPAO_ROOM") or r"D:\paopao_home")
+ROOM_DIR = Path(os.environ.get("PAOPAO_ROOM") or (Path.home() / "paopao_home"))
 MEME_DIR = ROOM_DIR / "表情包"
 
 # 原来人工看过的种子图保留；全量图在模块加载时由 _extend_pools() 补进每个池子。

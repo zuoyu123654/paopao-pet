@@ -68,9 +68,14 @@ from speech_text import strip_emoji as _strip_speech_emoji, has_speakable as _ha
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(APP_DIR, "config.json")
+PET_DIR = os.environ.get("PAOPAO_PET_DIR") or os.path.abspath(
+    os.path.join(APP_DIR, "..", "pet"))
+PET_CMD_FILE = os.environ.get("PAOPAO_PET_CMD_FILE") or os.path.join(
+    PET_DIR, "cmd.jsonl")
 
 # 2026-12-27 统一记忆（little-whale-memory V2.0.2 L1 + 实时经历流）。导入失败不影响聊天/桌宠。
-MEMORY_DIR = r"D:\app1\paopao_memory"
+MEMORY_DIR = os.environ.get("PAOPAO_MEMORY_DIR") or os.path.abspath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "memory"))
 try:
     if MEMORY_DIR not in sys.path:
         sys.path.insert(0, MEMORY_DIR)
@@ -191,7 +196,8 @@ DEFAULTS = {
         "bubble_duration_seconds": 10,
     },
     "tts": {
-        "enabled": True,
+        "enabled": False,
+        "backend": "",
         "api": "http://127.0.0.1:9882",
         "ref_audio_path": "",
         "prompt_text": "",
@@ -210,7 +216,7 @@ DEFAULTS = {
         "stream_tail_trim_seconds": 0.2,
         "reading_fixes": {},
         "guard": {
-            "enabled": True,
+            "enabled": False,
             "check_seconds": 15,
             "wait_seconds": 120,
             "relaunch_cooldown_seconds": 90,
@@ -218,25 +224,41 @@ DEFAULTS = {
         },
         "pre_cue": [],
         "pre_cue_min_interval": 20,
-        "cache_pre_cue": True,
+        "cache_pre_cue": False,
+        "custom": {
+            "endpoint": "",
+            "base_url": "https://api.openai.com/v1",
+            "path": "/audio/speech",
+            "model": "tts-1",
+            "voice": "alloy",
+            "response_format": "mp3",
+            "speed": 1.0,
+            "instructions": "",
+            "api_key": "",
+            "api_key_env": "PAOPAO_TTS_API_KEY",
+            "auth_header": "Authorization",
+            "auth_scheme": "Bearer",
+            "headers": {},
+            "timeout": 120,
+        },
     },
-    "speak_chat": True,
-    "speak_vision": True,
-    "inject_vision_ledger": True,
+    "speak_chat": False,
+    "speak_vision": False,
+    "inject_vision_ledger": False,
     # 文字聊天问「这个角色是谁」时补一张当前屏幕，别拿最近聊过的角色硬套
-    "chat_screen_look": True,
+    "chat_screen_look": False,
     "mouse_look": {
-        "enabled": True,
+        "enabled": False,
         "cooldown_seconds": 3,
     },
     "look_guard": {
-        "enabled": True,
+        "enabled": False,
         "idle_minutes": 5,
         "check_seconds": 30,
         "helper_port": 9893,
     },
     "divination_voice": {
-        "enabled": True,
+        "enabled": False,
         "dedupe_minutes": 10,
     },
     "soften_self_recognition": True,
@@ -245,7 +267,7 @@ DEFAULTS = {
         "lookback_minutes": 90,
     },
     "frame_buffer": {
-        "enabled": True,
+        "enabled": False,
         "interval_seconds": 1.0,
         "keep": 8,
         "frame_width": 640,
@@ -254,7 +276,7 @@ DEFAULTS = {
         "frame_idle_interval": 4.0,
         "attach_to_vision": True,
     },
-    "inject_vision_context": True,
+    "inject_vision_context": False,
     # 看片/看番/看直播/网课时：只聊内容，不提时间，不念字幕（老大 2026-11-17 要的）
     "watch_focus": True,
     # 识屏时先描述清楚场景、认得出作品就报名字（老大 2026-11-17 要的）
@@ -269,7 +291,7 @@ DEFAULTS = {
     "anime_resolve_seconds": 10,
     # 前台是游戏稳着待够 enter_seconds 就自动进游戏模式（不看键鼠活跃度）
     "game_watch": {
-        "enabled": True,
+        "enabled": False,
         "poll_seconds": 5,
         "enter_seconds": 90,
         "switch_seconds": 20,
@@ -278,7 +300,7 @@ DEFAULTS = {
     },
     # B站视频模式：Edge 调试端口读播放进度 + bili CLI 拿字幕（方案 B）
     "player_watch": {
-        "enabled": True,
+        "enabled": False,
         "cdp_port": 9222,
         "poll_seconds": 1.0,
         "fresh_seconds": 8,
@@ -289,10 +311,10 @@ DEFAULTS = {
     # 作品的「肚子里的资料」：后台自己查百科 + B站攻略，总结成本地手册；识屏/语音按需检索。
     # 手册不是常驻注入的（常驻她会逮着名词乱抖），只有画面/问题里出现线索才递一两段。
     "lore": {
-        "enabled": True,
+        "enabled": False,
         "dir": "lore",
-        "auto_learn": True,
-        "prebuild": True,
+        "auto_learn": False,
+        "prebuild": False,
         "poll_seconds": 45,
         "cooldown_minutes": 720,
         "refresh_days": 30,
@@ -302,25 +324,25 @@ DEFAULTS = {
         "chunk_chars": 380,
         "model": "deepseek-flash",
         "summarize_max_tokens": 2400,
-        "moegirl": {"enabled": True, "max_chars": 12000},
-        "bili": {"enabled": True, "videos": 2, "max_chars": 2400, "timeout": 150},
-        "progress": {"enabled": True, "minutes": 30, "min_rows": 2,
+        "moegirl": {"enabled": False, "max_chars": 12000},
+        "bili": {"enabled": False, "videos": 2, "max_chars": 2400, "timeout": 150},
+        "progress": {"enabled": False, "minutes": 30, "min_rows": 2,
                      "window_minutes": 40, "max_age_days": 7, "max_chars": 120},
     },
     # 看到不认识的游戏/番剧，自己问一下写进 titles.json（作品小抄）
     "title_learner": {
-        "enabled": True,
+        "enabled": False,
         "interval_seconds": 60,
         "min_checks": 2,
         "cooldown_minutes": 360,
     },
     # 只对写进手册的游戏读版本号；立绘扫描每天 11:00 一次
     "game_versions": {
-        "enabled": True,
+        "enabled": False,
         "check_minutes": 360,
     },
     "bili_previews": {
-        "enabled": True,
+        "enabled": False,
         "hour": 11,
         "minute": 30,
     },
@@ -331,7 +353,7 @@ DEFAULTS = {
     "inject_recent_minutes": 45,
     "inject_recent_entries": 3,
     "ledger_digest": {
-        "enabled": True,
+        "enabled": False,
         "interval_hours": 3,
         "min_entries": 8,
         "max_entries": 300,
@@ -342,12 +364,33 @@ DEFAULTS = {
     "wipe_owner_word": True,
     "ledger_path": "ledger.jsonl",
     "log_path": "logs/gateway.log",
-    "memory_inbox_url": "http://127.0.0.1:9889/pet/inbox",
-    "memory_inbox_scenarios": ["vision"],
+    "memory_inbox_url": "",
+    "memory_inbox_scenarios": [],
+    "facts": {
+        "enabled": False,
+        "path": "facts.jsonl",
+        "max_age_hours": 168,
+        "max_items": 300,
+        "inject_items": 3,
+    },
+    "bubble": {"enabled": False, "capture_window": False},
+    "voice": {"enabled": False, "mode": "off", "barge_in": False},
+    "video_watch": {
+        "enabled": False,
+        "subtitle_ocr": False,
+        "tab_audio_enabled": False,
+    },
+    "asr_guard": {"enabled": False},
+    "presence": {"enabled": False, "mutter": False, "actions": False},
+    "game_result": {"enabled": False},
+    "care": {"enabled": False},
+    "diary": {"enabled": False},
+    "selfplay": {"enabled": False, "allow_input": False},
+    "room": {"enabled": False, "daily": False},
     "dsh": {
-        "enabled": True,
+        "enabled": False,
         "event_dir": "",
-        "speak_tools": True,
+        "speak_tools": False,
         "tool_min_interval": 25,
         "poll_seconds": 1.5,
     },
@@ -1155,7 +1198,7 @@ class SpeechPipeline:
         ).rstrip("/")
         self.split_tts = self.tts_stream_api != self.tts_file_api
         # 语音后端：跟着桌宠的设置走（tts.backend = "pet"），也可以写死
-        # gpt-sovits / doubao / edge / mimo / sapi。只有 GPT-SoVITS 能真流式，
+        # gpt-sovits / doubao / edge / mimo / sapi / custom。只有 GPT-SoVITS 能真流式，
         # 其它几家一律走「整句合成 → 顺序播放」那条老流程。
         self.tts_backend = TtsBackend(cfg["tts"])
         self._other_broken = False
@@ -1223,7 +1266,7 @@ class SpeechPipeline:
         # 气泡文字保留 emoji（只清洗掉 Markdown/动作，别把显示也剥光），TTS 用上面剥掉 emoji 的 cleaned。
         if bubble:
             try:
-                _pet_cmd = r"D:\app1\paopao_pet\cmd.jsonl"
+                _pet_cmd = PET_CMD_FILE
                 if os.path.exists(_pet_cmd) and os.path.getsize(_pet_cmd) > 65536:
                     os.remove(_pet_cmd)
                 _bubble = {"say": clean_for_speech(text, keep_emoji=True)[:120]}
@@ -1318,7 +1361,7 @@ class SpeechPipeline:
                 more = bool(self.ready) or self.play_next < self.seq
             if not more:
                 return
-            with open(r"D:\app1\paopao_pet\cmd.jsonl", "a", encoding="utf-8") as f:
+            with open(PET_CMD_FILE, "a", encoding="utf-8") as f:
                 f.write(json.dumps({"hide_bubble": True}, ensure_ascii=False) + "\n")
             log.info("短气泡：这句播完就收（后面还排着）")
         except Exception:  # noqa: BLE001
@@ -2266,7 +2309,7 @@ class SpeechPipeline:
 
     def _synthesize(self, text: str, gain: float = 1.0) -> str:
         tts = self.cfg["tts"]
-        # 不是 GPT-SoVITS 的时候，交给对应的后端渲染（豆包/edge/MiMo/SAPI），
+        # 不是 GPT-SoVITS 的时候，交给对应的后端渲染（豆包/edge/MiMo/SAPI/custom），
         # 出来的是一段 wav，后面照样按顺序播。渲染失败一次就整轮退回 GPT-SoVITS，
         # 别每句都去试。
         if self.tts_backend.name != "gpt-sovits" and not self._other_broken:
@@ -2558,7 +2601,7 @@ class MouseLook(threading.Thread):
     def __init__(self, cfg: dict, gateway):
         super().__init__(name="mouse-look", daemon=True)
         conf = cfg.get("mouse_look") or {}
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.cooldown = float(conf.get("cooldown_seconds", 3))
         self.cfg = cfg
         self.gateway = gateway
@@ -2629,7 +2672,7 @@ class LookGuard(threading.Thread):
         conf = cfg.get("look_guard") or {}
         self.cfg = cfg
         self.gateway = gateway
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.idle = float(conf.get("idle_minutes", 5.0)) * 60
         self.check = max(10.0, float(conf.get("check_seconds", 30)))
         self.port = int(conf.get("helper_port", 9893))
@@ -2699,7 +2742,7 @@ class DivinationWatcher(threading.Thread):
         conf = cfg.get("divination_voice") or {}
         self.cfg = cfg
         self.speech = speech
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.max_age = float(conf.get("max_line_age_seconds", 90))
         self.dedupe = float(conf.get("dedupe_minutes", 60)) * 60
         self.pos: dict[str, int] = {}
@@ -2895,7 +2938,7 @@ class TitleLearner(threading.Thread):
         conf = cfg.get("title_learner") or {}
         self.cfg = cfg
         self.gateway = gateway
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.interval = max(20.0, float(conf.get("interval_seconds", 60)))
         self.min_checks = max(1, int(conf.get("min_checks", 2)))
         self.cooldown = float(conf.get("cooldown_minutes", 360)) * 60
@@ -3041,7 +3084,7 @@ class GameVersionWatcher(threading.Thread):
         conf = cfg.get("game_versions") or {}
         self.cfg = cfg
         self.gateway = gateway
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.interval = max(60.0, float(conf.get("check_minutes", 360)) * 60)
         self.last_versions: dict[str, str] = {}   # 给 /status 用，别在 HTTP 线程里现查官网
 
@@ -3074,7 +3117,7 @@ class BiliPreviewWatcher(threading.Thread):
         conf = cfg.get("bili_previews") or {}
         self.cfg = cfg
         self.gateway = gateway
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.hour = max(0, min(23, int(conf.get("hour", 11))))
         self.minute = max(0, min(59, int(conf.get("minute", 30))))
         self.state_path = os.path.join(APP_DIR, "logs", "bili_previews_state.json")
@@ -3143,7 +3186,7 @@ class GameWatcher(threading.Thread):
         conf = cfg.get("game_watch") or {}
         self.cfg = cfg
         self.gateway = gateway
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.poll = max(3.0, float(conf.get("poll_seconds", 5)))
         self.enter_seconds = max(10.0, float(conf.get("enter_seconds", 90)))
         self.switch_seconds = max(5.0, float(conf.get("switch_seconds", 20)))
@@ -3232,7 +3275,7 @@ class FrameBuffer(threading.Thread):
     def __init__(self, cfg: dict):
         super().__init__(name="frames", daemon=True)
         conf = cfg.get("frame_buffer") or {}
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.interval = max(0.2, float(conf.get("interval_seconds", 1.0)))
         self.keep = max(2, int(conf.get("keep", 5)))
         self.width = int(conf.get("frame_width", 640))
@@ -3643,7 +3686,7 @@ class Facts:
 
     def __init__(self, cfg: dict):
         conf = cfg.get("facts") or {}
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.path = os.path.join(APP_DIR, str(conf.get("path") or "facts.jsonl"))
         self.max_age = float(conf.get("max_age_hours", 168)) * 3600
         self.max_items = max(20, int(conf.get("max_items", 300)))
@@ -4037,7 +4080,7 @@ class Digester(threading.Thread):
         self.ledger = ledger
         self.gateway = gateway
         conf = cfg.get("ledger_digest") or {}
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.interval = float(conf.get("interval_hours", 3)) * 3600
         self.min_entries = int(conf.get("min_entries", 8))
         self.max_entries = int(conf.get("max_entries", 300))
@@ -4275,7 +4318,7 @@ class TtsGuard(threading.Thread):
         tts = cfg.get("tts") or {}
         conf = tts.get("guard") or {}
         self.cfg = cfg
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.check = max(5.0, float(conf.get("check_seconds", 15)))
         self.wait = float(conf.get("wait_seconds", 120))
         self.cooldown = float(conf.get("relaunch_cooldown_seconds", 90))
@@ -4390,7 +4433,7 @@ class AsrGuard(threading.Thread):
         super().__init__(name="asr-guard", daemon=True)
         conf = cfg.get("asr_guard") or {}
         self.cfg = cfg
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.check = max(10.0, float(conf.get("check_seconds", 20)))
         self.cooldown = float(conf.get("relaunch_cooldown_seconds", 120))
         self.host = "127.0.0.1"
@@ -5908,7 +5951,9 @@ class Gateway:
                 return sp
         except Exception:  # noqa: BLE001
             pass
-        return "你是泡泡，一只住在他电脑里的蓝色鲸鱼娘，只叫他老大。"
+        return ("你是泡泡，一只住在用户电脑里的蓝色鲸鱼娘；自称「本鲸鱼娘」，"
+                "嘴硬心软、贪吃白饭，喜欢被夸、讨厌被说胖。\n"
+                "只称呼用户为「老大」。说话短、像随手打字，不用客服腔。")
 
     def _room_context_block(self, user_text: str = "") -> str:
         """2026-12-23：把「她自己的房间」接进普通聊天/语音。让她知道那间房真实存在、里面现在有什么，
@@ -6611,7 +6656,7 @@ class Gateway:
         ① 写失败（文件被抢/被杀毒短暂占用）**重试 5 次**，别一声不响地丢指令；
         ② 真写不进去就记一条 WARNING——老大说「没反应」时，至少能查到是通道坏了。
         """
-        path = r"D:\app1\paopao_pet\cmd.jsonl"
+        path = PET_CMD_FILE
         line = json.dumps(payload, ensure_ascii=False) + "\n"
         last_exc = None
         for attempt in range(5):
@@ -8213,7 +8258,8 @@ class Gateway:
         return None
 
     # ================= 2026-11-28：收件库 + 事实，喂给聊天 =================
-    PET_INBOX_DIR = r"C:\Users\zuo'yu\Documents\deepseek-harness\default-workspace\paopao_pet\file_inbox"
+    PET_INBOX_DIR = os.environ.get("PAOPAO_PET_INBOX_DIR") or os.path.join(
+        PET_DIR, "file_inbox")
 
     def inbox_dir(self) -> str:
         try:
@@ -9366,7 +9412,7 @@ class Gateway:
             )
             digest = ""
             conf = self.cfg.get("ledger_digest") or {}
-            if conf.get("enabled", True):
+            if conf.get("enabled", False):
                 digest = str(self.ledger.digest().get("text") or "")
             block = build_ledger_block(rows, digest)
             if block:
@@ -11033,9 +11079,8 @@ class Handler(BaseHTTPRequestHandler):
     def remember_action(self, text: str) -> None:
         """把「帮老大点了 XX」写进她的记忆（走 life_bridge 的 CLI，异步不堵）。"""
         try:
-            py = r"D:\app1\AstrBot\venv\Scripts\python.exe"
-            cli = (r"D:\app1\AstrBot\data\plugins\paopao_life_bridge\tools"
-                   r"\paopao_memory.py")
+            py = os.environ.get("PAOPAO_LIFE_BRIDGE_PYTHON", "")
+            cli = os.environ.get("PAOPAO_LIFE_BRIDGE_CLI", "")
             if not (os.path.isfile(py) and os.path.isfile(cli)):
                 return
             subprocess.Popen([py, cli, "remember", str(text), "--self"],
@@ -11884,7 +11929,7 @@ def _restart_pet(pid: int) -> bool:
         return False
 
 
-_PET_PID_FILE = os.path.join(r"D:\app1\paopao_pet", "paopao_pet.pid")
+    _PET_PID_FILE = os.path.join(PET_DIR, "paopao_pet.pid")
 
 
 def _pet_pid_from_file() -> int:
@@ -11926,7 +11971,7 @@ def _watch_parent(pid: int, check_hung: bool = True) -> None:
     继续活着，不会误杀）。`check_hung=False` 时只查父进程是否存在，不重启它。
 
     2026-12-05 补：从 `启动网关.bat`/别的壳拉起来时父进程是常驻的，压根不跟桌宠走。
-    这种时候顺便看一眼桌宠自己的 pid 文件（`D:\\app1\\paopao_pet\\paopao_pet.pid`）：
+    这种时候顺便看一眼桌宠自己的 pid 文件（`<pet>\\paopao_pet.pid`，可由 PAOPAO_PET_DIR 覆盖）：
     见过它活着、后来那个 pid 没了 → 网关也跟着退。
     """
     seen_pet = False

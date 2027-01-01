@@ -1,4 +1,4 @@
-# 让网关跟桌宠同生共死：桌宠在 → 网关在；桌宠关 → 网关也关；桌宠再开 → 网关自己起来。
+﻿# 让网关跟桌宠同生共死：桌宠在 → 网关在；桌宠关 → 网关也关；桌宠再开 → 网关自己起来。
 # 用法：powershell -ExecutionPolicy Bypass -File .\follow_pet.ps1
 #      桌宠进程名不一样时：-ProcessName "你的进程名"
 #

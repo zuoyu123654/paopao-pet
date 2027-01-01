@@ -1,6 +1,7 @@
 # 泡泡桌宠 · 自建原型 v0.1
 
 > 本目录是 `paopao-pet` 仓库的桌宠壳组件：<https://github.com/zuoyu123654/paopao-pet>
+> 要从零安装、换人格或开语音，先看仓库根目录的 [AI-SETUP.md](../AI-SETUP.md)。
 
 自己做的桌宠壳，不依赖 dsh-pet-indesktop 的源码。
 素材和 Qt 都直接取自它装在本机的那份（个人使用）。
@@ -112,6 +113,7 @@ turn 的 variant：`东张西望`
 
 ## 素材许可（重要）
 
-`assets/characters/**` 来自 [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet)，
-OC「溟月」出自画师上善无形，按 CC BY-NC-SA 类条款发布，**仅限个人非商业使用**，
-与 MIT 不兼容。自己用没问题，**不要打包分发、不要商用**；要发布就得换素材。
+角色动作素材来自 [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet)，由
+[MerZlin/dsh-pet-indesktop](https://github.com/MerZlin/dsh-pet-indesktop) 的角色系统打包。
+按 **CC BY-NC-SA 4.0** 发布：署名、非商业、相同方式共享；与 MIT 不兼容，商用要换素材。
+完整角色包放在仓库 Release `assets-v1`，不塞进 git 历史。

@@ -15,7 +15,8 @@ import time
 from datetime import datetime
 
 try:
-    _MEMORY_DIR = r"D:\app1\paopao_memory"
+    _MEMORY_DIR = os.environ.get("PAOPAO_MEMORY_DIR") or os.path.abspath(
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "memory"))
     if _MEMORY_DIR not in sys.path:
         sys.path.insert(0, _MEMORY_DIR)
     import hub as LIFE_MEMORY

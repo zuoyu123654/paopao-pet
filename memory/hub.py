@@ -40,7 +40,7 @@ LIVE_DIR = STATE / "live"
 CORE_LOCK_FILE = STATE / "core.lock"
 LONGTERM_FILE = STATE / "longterm_memory.json"
 PET_ACTIVITY_FILE = Path(os.environ.get("PAOPAO_PET_ACTIVITY_FILE") or
-                         r"D:\app1\paopao_pet_gateway\room_state\pet_activity.json")
+                         (ROOT.parent / "gateway" / "room_state" / "pet_activity.json"))
 _ACTIVITY_LOCK = threading.RLock()
 _CORE_LOCK = threading.RLock()
 

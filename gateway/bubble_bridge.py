@@ -41,7 +41,7 @@ class BubbleBridge:
     def __init__(self, cfg: dict):
         conf = cfg.get("bubble") or {}
         self.cfg_tts = cfg.get("tts") or {}
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         # 2026-11-22：气泡现在由新桌宠自己画，这里只需要它那块托盘图标。
         # tray_only = 小工照起（托盘在它里面），但不再弹浮层气泡。
         self.tray_only = bool(conf.get("tray_only", False))
@@ -370,7 +370,8 @@ class BubbleBridge:
         """往新桌宠的 cmd.jsonl 递一条气泡指令。"""
         import json as _json
 
-        path = r"D:\app1\paopao_pet\cmd.jsonl"
+        path = os.environ.get("PAOPAO_PET_CMD_FILE") or os.path.abspath(
+            os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pet", "cmd.jsonl"))
         if os.path.exists(path) and os.path.getsize(path) > 65536:
             os.remove(path)
         with open(path, "a", encoding="utf-8") as fh:

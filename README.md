@@ -1,57 +1,86 @@
 # 泡泡桌宠（paopao-pet）
 
-自建桌宠项目的完整私有备份：**桌宠壳 + 陪伴网关 + 统一记忆**。
+自建桌宠项目的公开源码与素材仓库：**桌宠壳 + 陪伴网关 + 统一记忆**。
 
-> 这是开发/备份仓库，不是开箱即用的一键安装包。部分功能依赖本机 Windows、桌面程序、DeepSeek API、本地 TTS/ASR 和 B站账号；所有运行配置、模型权重、素材和账号数据都不在本仓库里。
+> **别的 AI 要从零复刻：先读 [`AI-SETUP.md`](AI-SETUP.md)。**
+> 这里不是一键安装包；Windows 底座、Python、API Key、角色素材和可选语音环境按手册准备。
+>
+> **默认状态**：核心文字聊天和桌面宠可用；所有可选模块和语音默认关。
+> 语音启用前必须让用户在六种引擎里选一种；当前人格只是泡泡的简化示例，不是通用人格。
 
 ## 目录
 
-- [`pet/`](pet/)：桌面桌宠壳。PySide6 透明窗、动作/表情、点击/拖拽、桌宠/小游戏聊天、娜洛和列车角色聊天、房间/待办/唱歌/学歌等；入口 `pet/paopao_pet.py`，说明见 [`pet/README.md`](pet/README.md)。
-- [`gateway/`](gateway/)：陪伴网关，本地 `127.0.0.1:9888`，OpenAI 兼容。负责聊天、识屏、语音 ASR/TTS、看片字幕、直播助手、小游戏（`webgames/`）、气泡和记忆写入；说明见 [`gateway/README.md`](gateway/README.md)。
-- [`memory/`](memory/)：统一记忆模块（`hub.py`）和小鲸鱼识海 `vendor/little_whale_memory.py`；说明见 [`memory/README.md`](memory/README.md)。
-- [`LICENSE`](LICENSE)：项目代码的 MIT 许可。第三方组件与素材的许可见各目录内文件及 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+- [`pet/`](pet/)：自建桌宠壳（PySide6）。透明窗、点击/拖拽、动作、聊天窗、小游戏联动、娜洛/列车角色聊天、房间/待办/唱歌/学歌等；入口 [`pet/paopao_pet.py`](pet/paopao_pet.py)。
+- [`gateway/`](gateway/)：陪伴网关（`127.0.0.1:9888`，OpenAI 兼容）。聊天、识屏、语音 ASR/TTS、直播助手、看片、小游戏、气泡、记忆写入；入口 [`gateway/gateway.py`](gateway/gateway.py)。
+- [`memory/`](memory/)：统一记忆。L1 识海 + L2 实时经历 + L3 此刻状态；说明见 [`memory/README.md`](memory/README.md)。
+- [`DEFAULT_PERSONA.md`](DEFAULT_PERSONA.md)：默认两行泡泡人格（仅作演示/起点）。
+- [`AI-SETUP.md`](AI-SETUP.md)：给别的 AI 的安装、人格、语音六选一和可选模块配置手册。
+- [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)：第三方代码、素材来源和许可。
+- [`LICENSE`](LICENSE)：本仓库自写代码的 MIT 许可。
 
-## 不在仓库里的东西（很重要）
-
-本仓库是**源码快照**，以下内容有意排除：
-
-- `config.json`、`credential.json`、`owner.json`、API Key、Token、Cookie、B站账号凭据；
-- `logs/`、`audio/`、`room_state/`、`ledger.jsonl`、`facts.jsonl`、游戏存档、聊天记录、统一记忆的 `state/`；
-- `_diag/` 本机诊断脚本、`__pycache__/`、`.bak-*` 备份；
-- GPT-SoVITS/RVC 声音权重（单文件超过 100MB，按 `gateway/README.md` 放 Release/本地）；
-- 角色立绘和动作帧（本机 `%APPDATA%` 下有 1.7GB 以上，来自上游素材包，按 `pet/README.md` 的署名和许可自行准备）；
-- 小游戏 Edge 的 `_edge_profile/`。
-
-代码里仍有相当多面向这台机器的绝对路径（例如 `D:\app1\...`、`%APPDATA%\bili-cli\...`、本机 TTS/B站路径）。换机器跑之前按自己的目录改，或补一个配置层；公开仓库前也请再检查一遍这些路径、人格文件和素材许可。
-
-## 快速看代码
+## 快速开始
 
 ```powershell
-# 看桌宠本体
-Get-Content .\pet\paopao_pet.py -TotalCount 80
-
-# 看网关入口和配置样例
-Get-Content .\gateway\gateway.py -TotalCount 80
-Get-Content .\gateway\config.example.json -TotalCount 80
-
-# 看统一记忆
-Get-Content .\memory\hub.py -TotalCount 80
+git clone https://github.com/zuoyu123654/paopao-pet.git
+cd paopao-pet
 ```
 
-## 启动思路（按需补配置）
+1. 按 [`AI-SETUP.md`](AI-SETUP.md) 第 2–3 节装桌宠底座（v4.4.0 经典版）、角色包和网关；网关配置模板 [`gateway/config.example.json`](gateway/config.example.json) 所有可选开关默认关。
+2. 网关：
+   ```powershell
+   cd gateway
+   powershell -ExecutionPolicy Bypass -File .\install.ps1
+   # 在本地 config.json 填 api_key / 上游模型；不要提交它
+   powershell -ExecutionPolicy Bypass -File .\start.ps1
+   ```
+3. 桌宠壳：`cd ..\pet` 后跑 `.\run.bat`；或 `python paopao_pet.py`。
+4. 验证：`Invoke-WebRequest http://127.0.0.1:9888/health -UseBasicParsing`。
 
-1. 桌宠壳：准备 Python + PySide6 和角色素材，在 `pet/` 里运行 `python paopao_pet.py`（或看 `run.bat`）。
-2. 网关：在 `gateway/` 里准备虚拟环境，装 `requirements.txt`；复制 `config.example.json` 为 `config.json`，填自己的 API Key、TTS/ASR、B站账号和路径；再运行 `gateway.py`（或 `start.ps1`）。
-3. 统一记忆：`memory/` 是纯标准库模块；首次运行会在 `memory/state/` 下建识海和经历流，不要把真实 `state/` 提交进 Git。
+## 默认设置和人格
 
-## 直播助手说明
+- `gateway/config.example.json` 与代码里的 `DEFAULTS` 都按「**可选模块全关**」发：识屏、语音、直播、看片、DSH、气泡、记忆摘要、主动存在感、自己玩、房间等都不主动开。核心聊天可用。
+- 默认人设是 [`DEFAULT_PERSONA.md`](DEFAULT_PERSONA.md) 的两行泡泡；`pet/paopao_pet.py` 和 `gateway/gateway.py` 的代码回退也用这两行。
+- 这套人设、提示词、动作名称、语音和表情素材只对**泡泡**负责。换人格时按 [`AI-SETUP.md`](AI-SETUP.md) 第 4 节整体改；不要只替换名字后保留泡泡的口头禅和音色。
+- 建议让用户自己决定要不要使用默认泡泡；否则从新人格卡开始。
 
-直播弹幕/礼物走 B站 WebSocket；`gateway/vendor/` 里带了 `websocket-client 1.9.2` 和 `brotli 1.2.1`，运行时由 `host_mode.py` 优先加载。它支持旧 `SEND_GIFT`、新版 `SEND_GIFT_V2`（人气票/粉丝灯牌等 protobuf 礼物）、礼物合并去重、老大本人 UID 识别、气泡停留等逻辑。**B站房间号、账号 UID、Cookie 不在仓库里，需要自己配置。**
+## 语音（默认关，六选一）
 
-## 许可与来源
+网关的语音**默认关闭**。在用户选定引擎之前不要开 `tts.enabled`、不要填 Key、不要试听。可选：
 
-- 本项目自写代码：MIT（见 `LICENSE`）。
-- 小鲸鱼识海：little-whale-memory V2.0.2，MIT，见 `memory/vendor/`。
-- 气泡组件：来自 dsh-pet-indesktop，MIT，见 `gateway/bubble/`。
-- websocket-client（Apache-2.0）、brotli（MIT）等：许可见各自 dist-info。
-- 角色立绘/动作素材：不随本仓库分发；上游为 aboutme-pets / PC2005-cloud/dsh-pet / crosspet 等，公共发布/二创必须遵守上游署名和非商用要求，详见 `pet/README.md` 与 `THIRD_PARTY_NOTICES.md`。
+1. `edge`：edge-tts（需联网）
+2. `sapi`：Windows 本地语音
+3. `doubao`：豆包语音 2.0
+4. `mimo`：小米 MiMo
+5. `gpt-sovits`：大肥鱼 / 泡泡的本地 GPT-SoVITS 音色（要权重和环境；别的角色别用）
+6. `custom`：其他兼容 OpenAI `/audio/speech` 的语音 API Key
+
+每种引擎的配置、Key 存放、依赖和验证见 [`AI-SETUP.md`](AI-SETUP.md) 第 5 节。桌宠底座自带的报时语音是另一套，默认也别叠开。
+
+## 附件 / 大文件
+
+仓库的 [Release `assets-v1`](https://github.com/zuoyu123654/paopao-pet/releases/tag/assets-v1) 放可选大文件：
+
+- `shenshen.zip`：角色动作包（解压到 `%APPDATA%\dsh-pet-standalone-webm-chat\characters\`）；
+- 泡泡 GPT-SoVITS v2Pro 音色包：两个权重、参考音频、推理 YAML 和安装说明。
+
+上游程序/素材：
+
+- 桌宠底座：[MerZlin/dsh-pet-indesktop](https://github.com/MerZlin/dsh-pet-indesktop)（经典版 v4.4.0；**不要用 v5.x**，架构不兼容）；
+- 动画素材来源：[PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet)；
+- GPT-SoVITS：[RVC-Boss/GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS)。
+
+## 不在 git 历史里的东西
+
+- API Key、Token、B站 Cookie、`credential.json`、`owner.json`、`config.json` 等本地配置；
+- `logs/`、`audio/`、`room_state/`、`memory/state/`、`ledger.jsonl`、`facts.jsonl`、游戏/聊天存档；
+- 角色包、声音权重、GPT-SoVITS/ASR 模型、Edge `_edge_profile/`、1.7GB 以上的动作素材；大文件按 Release/本地准备；
+- `_diag/` 本机诊断脚本、`__pycache__/`、`.bak-*` 备份。
+
+> 角色包按上游的 CC BY-NC-SA 4.0 公开（署名 · 非商业 · 相同方式共享），不是任意再分发/商用。旧说明若与本 README、[`AI-SETUP.md`](AI-SETUP.md) 或 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 冲突，以这三份为准。
+
+## 许可
+
+- 自写代码：MIT，见 [`LICENSE`](LICENSE)。
+- 小鲸鱼识海 little-whale-memory V2.0.2（MIT）、气泡组件（MIT）、websocket-client（Apache-2.0）、brotli（MIT）等见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+- 角色立绘/动作素材：**CC BY-NC-SA 4.0**（署名 · 非商业 · 相同方式共享），与 MIT 不兼容；商用或换角色请换素材。
+- 泡泡音色包只服务本仓库演示；参考音频/训练素材的权利与商用限制由使用者确认，不要拿它给别的人格配音或商用。

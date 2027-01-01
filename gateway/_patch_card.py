@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import io
+import os
 
 # ---------------- 1) boardgames：翻牌配对 ----------------
-B = r"D:\app1\paopao_pet_gateway\boardgames.py"
+B = os.path.join(os.path.dirname(os.path.abspath(__file__)), "boardgames.py")
 b = io.open(B, encoding="utf-8").read()
 
 old = '''    def handle(self, text: str) -> str:
@@ -91,7 +92,7 @@ io.open(B, "w", encoding="utf-8").write(b)
 print("boardgames mem ok")
 
 # ---------------- 2) game_window：分类改名 + 加翻牌 + 渲染适配 + 成就页清理 ----------------
-G = r"D:\app1\paopao_pet_gateway\game_window.py"
+G = os.path.join(os.path.dirname(os.path.abspath(__file__)), "game_window.py")
 s = io.open(G, encoding="utf-8").read()
 
 s = s.replace('    ("棋类游戏", (("ttt", "井字棋"), ("gomoku", "五子棋"))),',

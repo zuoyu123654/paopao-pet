@@ -782,7 +782,7 @@ class VideoWatcher(threading.Thread):
         super().__init__(name="video-watch", daemon=True)
         self.conf = dict(cfg.get("video_watch") or {})
         self.gateway = gateway
-        self.enabled = bool(self.conf.get("enabled", True))
+        self.enabled = bool(self.conf.get("enabled", False))
         self.poll = max(0.5, float(self.conf.get("poll_seconds", 2.0)))
         self.players = [str(x).lower().replace(".exe", "")
                         for x in (self.conf.get("players") or DEFAULT_PLAYERS)]

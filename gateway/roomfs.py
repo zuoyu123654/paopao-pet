@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """泡泡自己的房间：只在这一个目录里有写权限的文件工具（2026-12-23）。
 
-- ROOM_DIR 是她的私人数据目录（默认 D:\\paopao_home，可由 config.json 的 room.home 改）。
+- ROOM_DIR 是她的私人数据目录（默认 `%USERPROFILE%\\paopao_home`，可由 `PAOPAO_ROOM` 或 config.json 的 room.home 改）。
 - 所有操作只接受「房间里的相对路径」，解析后必须仍在房间根内；符号链接/junction 解析后跑出去也拒绝。
 - 写文本是原子替换；删除先进 .回收站/<时间>/，不直接永久删。
 - 不执行、不打开任何文件；可执行/快捷方式类扩展名禁止写入（源码文本可当作品写，但不会自动运行）。
@@ -34,7 +34,8 @@ def room_dir() -> str:
     cfg = _load_cfg()
     room = cfg.get("room") if isinstance(cfg.get("room"), dict) else {}
     old = cfg.get("selfplay") if isinstance(cfg.get("selfplay"), dict) else {}
-    raw = str(room.get("home") or old.get("home") or r"D:\paopao_home").strip()
+    raw = str(room.get("home") or old.get("home")
+              or os.path.join(os.path.expanduser("~"), "paopao_home")).strip()
     return os.path.abspath(raw)
 
 

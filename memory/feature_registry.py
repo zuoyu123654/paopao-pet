@@ -11,7 +11,7 @@ from __future__ import annotations
 
 # ---------- 桌宠 cmd.jsonl ----------
 PET_CMD_ARG_KEYS = {
-    "args", "autoplay", "box", "click", "end", "esc", "first_day", "force", "force_my",
+    "args", "autoplay", "box", "click", "cycle", "end", "esc", "first_day", "force", "force_my",
     "fx", "fy", "gap", "key", "keys", "kind", "label", "limit", "live", "local", "loop",
     "meme", "meme_file", "menu_action", "mood", "ms", "n", "on", "on_head", "once",
     "only_my", "only_prefix", "path", "priority", "probe", "protect", "public", "quiet",
@@ -24,7 +24,8 @@ PET_CMD_DEDICATED_KEYS = {
 }
 PET_CMD_TECHNICAL_KEYS = {
     # 输出/界面/设置/调试/心跳，不算“她做过什么”
-    "capture", "chat", "chat_text", "clip_watch", "diag", "feed_rice", "goto", "hide",
+    "capture", "chat", "chat_text", "clip_watch", "diag", "feed_rice", "goto",
+    "handover_latest", "hide",
     "hide_bubble", "hide_say", "kill_gateway", "kill_stale", "meme_preview", "pad", "poke",
     "quit", "restart_gateway", "restart_self", "say", "scale", "show", "sing_learn_dialog",
     "soft_action", "talk", "toggle", "vision_pause", "walk",
@@ -52,7 +53,7 @@ GATEWAY_DEDICATED_ROUTES = {
 GATEWAY_TECHNICAL_ROUTES = {
     "/bubble", "/digest", "/files/search", "/frames", "/game/record", "/game/speech",
     "/game/vision", "/game/voice", "/host", "/host/test", "/look", "/lore", "/mode",
-    "/mode-lock", "/player", "/presence", "/quit", "/rebind", "/restart_pet", "/say",
+    "/mode-lock", "/mute", "/player", "/presence", "/quit", "/rebind", "/restart_pet", "/say",
     "/summarize", "/tabaudio", "/titles", "/vision", "/visuals/refresh", "/voice",
     "/voice/input", "/warm",
 }
@@ -92,8 +93,8 @@ GATEWAY_ALLOWED_MODULES = GATEWAY_DIRECT_MODULES | GATEWAY_INDIRECT_MODULES
 
 PET_DIRECT_MODULES = {"paopao_pet.py", "experiences.py", "sv_chat.py"}
 PET_INDIRECT_MODULES = {
-    "game_tasks.py", "paopao_sing_studio.py", "file_inbox.py", "screen_clicker.py",
+    "game_tasks.py", "handover.py", "paopao_sing_studio.py", "file_inbox.py", "screen_clicker.py",
     "action_menu.py", "open_greeting.py", "meme_bubble.py", "petting.py",
-    "star_note_freshness.py",
+    "star_note_freshness.py", "train_chat.py", "train_screen.py",
 }
 PET_ALLOWED_MODULES = PET_DIRECT_MODULES | PET_INDIRECT_MODULES

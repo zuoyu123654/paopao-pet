@@ -13,7 +13,7 @@ Explorer / Edge 是普通权限，所以文件拖到她身上一个消息都到�
 
 日志
 ----
-`D:\app1\paopao_pet_gateway\logs\drop_proxy.log`（UTF-8，带时间，超过 2MB 自己轮转）。
+`<网关目录>\logs\drop_proxy.log`（UTF-8，带时间，超过 2MB 自己轮转）。
 拖了没反应就翻这个日志：`[enter]` = 有东西进到代理窗口；`[drop]` = 松手拿到了什么；
 `[取]->` = 已经写进 cmd.jsonl。一行都没有 = 代理窗口没被当成拖放目标（见 `[top]`）。
 """
@@ -30,7 +30,8 @@ from PySide6.QtCore import Qt, QTimer, QAbstractNativeEventFilter
 from PySide6.QtWidgets import QApplication, QWidget
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-CMD_FILE = r"D:\app1\paopao_pet\cmd.jsonl"
+CMD_FILE = os.environ.get("PAOPAO_PET_CMD_FILE") or os.path.abspath(
+    os.path.join(BASE, "..", "pet", "cmd.jsonl"))
 LOCK_FILE = os.path.join(BASE, "drop_proxy.pid")
 LOG_FILE = os.path.join(BASE, "logs", "drop_proxy.log")
 PAUSE_FILE = os.path.join(BASE, "drop_proxy.pause")

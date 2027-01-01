@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import os
 import re
 import sys
 from pathlib import Path
@@ -16,8 +17,8 @@ from feature_registry import (  # noqa: E402
     PET_DIRECT_MODULES, PET_ALLOWED_MODULES,
 )
 
-GATEWAY = Path(r"D:\app1\paopao_pet_gateway")
-PET = Path(r"C:\Users\zuo'yu\Documents\deepseek-harness\default-workspace\paopao_pet")
+GATEWAY = Path(os.environ.get("PAOPAO_GATEWAY_DIR") or (HERE.parent / "gateway"))
+PET = Path(os.environ.get("PAOPAO_PET_DIR") or (HERE.parent / "pet"))
 EXTRA_PET_KEYS = {"sv_chat"}  # _apply_cmd 直接交给 _sv_chat_cmd(cmd)，不是 cmd.get("sv_chat")
 
 

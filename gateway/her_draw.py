@@ -653,7 +653,8 @@ def clear_canvas(hwnd: int) -> None:
 import subprocess as _sp
 import sys as _sys
 
-FYB_DIR = r"D:\app1\tools\fyb"
+FYB_DIR = os.environ.get("PAOPAO_FYB_DIR") or os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "tools", "fyb")
 
 
 def fyb_available() -> bool:

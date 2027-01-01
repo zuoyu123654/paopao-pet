@@ -43,7 +43,8 @@ from PySide6.QtWidgets import (QApplication, QMenu, QSystemTrayIcon, QWidget,
                                QVBoxLayout, QHBoxLayout, QGridLayout, QFrame)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-PET_ACTION_TOOLS = r"C:\Users\zuo'yu\Documents\deepseek-harness\default-workspace\paopao_pet"
+PET_ACTION_TOOLS = os.environ.get("PAOPAO_PET_DIR") or os.path.abspath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pet"))
 if PET_ACTION_TOOLS not in sys.path:
     sys.path.insert(0, PET_ACTION_TOOLS)
 import action_menu as ACTION_MENU  # noqa: E402  与桌宠右键共用同一份分类目录
@@ -60,7 +61,8 @@ GATEWAY_BASE = os.environ.get("PAOPAO_GATEWAY", "http://127.0.0.1:9888")
 
 PET_HOME = Path(os.environ.get("APPDATA", "")) / "dsh-pet-standalone-webm-chat"
 PET_CONFIG = PET_HOME / "config.json"
-PET_ANIM_ROOT = PET_HOME / "characters" / "shenshen" / "2.0.0-base-640x360" / "anim"
+PET_ANIM_ROOT = (PET_HOME / "characters" / (os.environ.get("PAOPAO_CHARACTER") or "shenshen")
+                 / "2.0.0-base-640x360" / "anim")
 # 桌宠开 stream_capture_mode 时，主窗上方给气泡留了空间：锚点往下挪多少（像素）。
 # 跟分辨率/缩放有关，本机 2560×1440@125% 是 70；换机器对不齐就改 config.json 的
 # bubble.capture_offset_px（网关通过环境变量传进来），别改代码。
@@ -107,10 +109,12 @@ LOCK_ITEMS = (
 )
 # 反馈文案在 phrases.py 里统一管理（网关预合成时用的是同一份）
 FEEDBACK = TRAY_FEEDBACK
-PET_CMD_PATH = r"D:\app1\paopao_pet\cmd.jsonl"
+PET_CMD_PATH = os.environ.get("PAOPAO_PET_CMD_FILE") or os.path.join(
+    PET_ACTION_TOOLS, "cmd.jsonl")
 # 桌宠自己写的位置/缩放/采集窗状态（paopao_pet.py `_save_state`）。
 # 「桌宠」子菜单里「大小」「直播采集窗」的勾选就从这里读，跟桌面右键那份对齐。
-PET_STATE_PATH = r"D:\app1\paopao_pet\state.json"
+PET_STATE_PATH = os.environ.get("PAOPAO_PET_STATE_FILE") or os.path.join(
+    PET_ACTION_TOOLS, "state.json")
 PET_SCALES = (50, 60, 72, 85, 100, 125)
 
 

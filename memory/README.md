@@ -57,17 +57,17 @@
 
 ## 命令
 
-用会话的 venv Python（`C:\Users\zuo'yu\.dsh\dsh-singinglab\engine\venv\Scripts\python.exe` 或 DSH runtime 的 Python，只需标准库）：
+在仓库根目录用任意 Python（只用标准库）：
 
 ```powershell
-python D:\app1\paopao_memory\hub.py current
-python D:\app1\paopao_memory\hub.py recent --limit 12
-python D:\app1\paopao_memory\hub.py remember "老大喜欢白米饭配鱼片" --level important --tags 偏好,吃饭 --source owner
-python D:\app1\paopao_memory\hub.py recall "白米饭" --top 5
-python D:\app1\paopao_memory\hub.py consolidate
-python D:\app1\paopao_memory\hub.py consolidate-longterm
-python D:\app1\paopao_memory\hub.py search "和娜洛聊过什么"
-python D:\app1\paopao_memory\hub.py stats
+python .\memory\hub.py current
+python .\memory\hub.py recent --limit 12
+python .\memory\hub.py remember "老大喜欢白米饭配鱼片" --level important --tags 偏好,吃饭 --source owner
+python .\memory\hub.py recall "白米饭" --top 5
+python .\memory\hub.py consolidate
+python .\memory\hub.py consolidate-longterm
+python .\memory\hub.py search "和娜洛聊过什么"
+python .\memory\hub.py stats
 ```
 
 ## 边界
@@ -83,7 +83,7 @@ python D:\app1\paopao_memory\hub.py stats
 
 1. **统一出口**：所有功能记录只走 `hub.record_activity()` / `record_chat()`，不各写一套文件。宿主/聊天/小游戏/任务这类高频公共路径在调度层统一包住（网关 `finish_turn`、网页小游戏 `new/achievement/chat`、`MiniGames.handle`、桌宠 `_apply_cmd`、`experiences.log` 等），新加同类玩法会自动覆盖。
 2. **未登记自动兜底**：`feature_registry.py` 登记了当前所有桌宠顶层 cmd key、网关闭环 POST 路由、功能模块。以后如果忘了登记：桌宠收到新的 cmd key 会自动记 `feature：试了新功能：<key>`；网关收到未登记的 POST 路由会自动记 `feature：调用了新功能接口：<path>`（同一路由 60 秒去重）；`webgame_host` 里任何不是 `home/ach/random/chat` 的新 kind 都会自动当小游戏记开始/离开。这样不是“完全没记录”，而是有一份可追踪的粗事件，提醒后续补专门记录。
-3. **覆盖审计**：`python D:\app1\paopao_memory\feature_audit.py`
+3. **覆盖审计**：`python .\memory\feature_audit.py`
    - AST 扫 `paopao_pet._apply_cmd` 的全部 cmd key；
    - 扫 `gateway.do_POST` 的全部路由字面量；
    - 扫网关/桌宠目录的全部 `.py` 模块；

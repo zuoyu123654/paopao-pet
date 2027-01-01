@@ -18,7 +18,8 @@ from datetime import datetime, timedelta
 log = logging.getLogger("petgw")
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 try:
-    _MEMORY_DIR = r"D:\app1\paopao_memory"
+    _MEMORY_DIR = os.environ.get("PAOPAO_MEMORY_DIR") or os.path.abspath(
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "memory"))
     if _MEMORY_DIR not in sys.path:
         sys.path.insert(0, _MEMORY_DIR)
     import hub as LIFE_MEMORY
@@ -32,7 +33,7 @@ class DiaryKeeper(threading.Thread):
         conf = cfg.get("diary") or {}
         self.cfg = cfg
         self.gateway = gateway
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.hour = max(0, min(23, int(conf.get("hour", 23))))
         self.minute = max(0, min(59, int(conf.get("minute", 30))))
         self.min_rows = max(3, int(conf.get("min_rows", 5)))

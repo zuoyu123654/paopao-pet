@@ -32,7 +32,8 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-MEMORY_DIR = r"D:\app1\paopao_memory"
+MEMORY_DIR = os.environ.get("PAOPAO_MEMORY_DIR") or os.path.abspath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "memory"))
 try:
     if MEMORY_DIR not in sys.path:
         sys.path.insert(0, MEMORY_DIR)
@@ -45,7 +46,8 @@ from speech_text import strip_emoji, has_speakable
 WEB = os.path.join(BASE, "webgames")
 SAVES = os.path.join(BASE, "text_game_saves.json")
 GATEWAY = "http://127.0.0.1:9888"
-PET_CMD = r"D:\app1\paopao_pet\cmd.jsonl"
+PET_CMD = os.environ.get("PAOPAO_PET_CMD_FILE") or os.path.abspath(
+    os.path.join(BASE, "..", "pet", "cmd.jsonl"))
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 PROFILE = os.path.join(BASE, "webgames", "_edge_profile")   # 会被改成本次专用（见 _launch_edge）
 

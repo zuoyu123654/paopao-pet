@@ -21,7 +21,8 @@ log = logging.getLogger("petgw")
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 try:
-    _MEMORY_DIR = r"D:\app1\paopao_memory"
+    _MEMORY_DIR = os.environ.get("PAOPAO_MEMORY_DIR") or os.path.abspath(
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "memory"))
     if _MEMORY_DIR not in sys.path:
         sys.path.insert(0, _MEMORY_DIR)
     import hub as LIFE_MEMORY
@@ -44,7 +45,7 @@ class GameResultWatcher(threading.Thread):
         conf = cfg.get("game_result") or {}
         self.cfg = cfg
         self.gateway = gateway
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.interval = max(1.0, float(conf.get("interval", 3.0)))
         self.cooldown = max(10.0, float(conf.get("cooldown", 90)))
         self.region = conf.get("region") or [0.15, 0.45, 0.85, 0.92]
@@ -113,9 +114,10 @@ class GameResultWatcher(threading.Thread):
         try:
             import ctypes
             import sys
-            pet_dir = os.path.join(os.path.dirname(APP_DIR), "paopao_pet")
+            pet_dir = os.environ.get("PAOPAO_PET_DIR") or os.path.join(
+                os.path.dirname(APP_DIR), "pet")
             # 桌宠目录优先（screen_clicker.py 在那儿）
-            alt = r"C:\Users\zuo'yu\Documents\deepseek-harness\default-workspace\paopao_pet"
+            alt = pet_dir
             if os.path.isdir(alt) and alt not in sys.path:
                 sys.path.insert(0, alt)
             import screen_clicker as sc
@@ -139,7 +141,7 @@ class Presence(threading.Thread):
         conf = cfg.get("presence") or {}
         self.cfg = cfg
         self.gateway = gateway
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.beat = max(20.0, float(conf.get("beat_seconds", 120)))
         self.min_gap = max(10.0, float(conf.get("min_gap", 40)))
         self.max_gap = max(self.beat, float(conf.get("max_gap", 240)))
@@ -152,7 +154,7 @@ class Presence(threading.Thread):
         self.afterglow_max = max(self.afterglow_min, float(conf.get("afterglow_max", 75)))
         self._afterglow: dict = {}
         care = cfg.get("care") or {}
-        self.care_on = bool(care.get("enabled", True))
+        self.care_on = bool(care.get("enabled", False))
         self.care_water = max(20.0, float(care.get("water_minutes", 60))) * 60
         self.care_stand = max(20.0, float(care.get("stand_minutes", 70))) * 60
         self.care_eyes = max(15.0, float(care.get("eyes_minutes", 45))) * 60

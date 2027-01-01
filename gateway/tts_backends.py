@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""语音合成后端：GPT-SoVITS / 豆包 2.0 / edge-tts / 小米 MiMo / Windows 本地语音。
+"""语音合成后端：GPT-SoVITS / 豆包 2.0 / edge-tts / 小米 MiMo / Windows 本地语音
+/ 自定义 OpenAI 兼容 TTS API。
 
 设计：网关不自己发明配置，**直接读桌宠自己的 config.json**
 （`%APPDATA%\\dsh-pet-standalone-webm-chat\\config.json`）里的 `voice_chime_*`，
@@ -7,7 +8,7 @@ API Key 走同一个系统钥匙串（keyring service = `dsh-pet-standalone`）�
 用户在桌宠设置里配好语音，这边 `backend: "pet"` 就能直接用。
 
 约定：
-- 所有非 GPT-SoVITS 的后端都产出**一段 wav 文件**（mp3 先过 ffmpeg），交给
+- edge / sapi / doubao / mimo / custom 都产出**一段 wav 文件**（先过 ffmpeg），交给
   后面那条「整句合成 → 顺序播放」的流程；只有 GPT-SoVITS 支持真正的流式。
 - 缺 Key / 缺依赖 / 网络失败一律抛 `TtsUnavailable`，由网关退回 GPT-SoVITS。
 """
@@ -20,15 +21,26 @@ import os
 import re
 import shutil
 import subprocess
+import urllib.error
 import urllib.request
 import uuid
 
 KEYRING_SERVICE = "dsh-pet-standalone"
-SECRET_REFS = {"mimo": "tts/mimo", "doubao": "tts/doubao_api_key"}
+SECRET_REFS = {
+    "mimo": "tts/mimo",
+    "doubao": "tts/doubao_api_key",
+    "custom": "tts/custom_api_key",
+}
 PET_CONFIG_DEFAULT = os.path.expandvars(
     r"%APPDATA%\dsh-pet-standalone-webm-chat\config.json"
 )
-KNOWN = ("gpt-sovits", "doubao", "edge", "mimo", "sapi")
+KNOWN = ("gpt-sovits", "doubao", "edge", "mimo", "sapi", "custom")
+ALIASES = {
+    "openai": "custom",
+    "openai-tts": "custom",
+    "other": "custom",
+    "api": "custom",
+}
 
 
 class TtsUnavailable(RuntimeError):
@@ -92,6 +104,7 @@ class TtsBackend:
         want = str(self.cfg.get("backend") or "pet").strip().lower()
         if want in ("", "pet", "auto", "follow"):
             want = str(self.pet.get("voice_chime_tts_backend") or "gpt-sovits").strip().lower()
+        want = ALIASES.get(want, want)
         return want if want in KNOWN else "gpt-sovits"
 
     @property
@@ -112,6 +125,12 @@ class TtsBackend:
                 p.get("voice_chime_doubao_speaker"), p.get("voice_chime_doubao_pitch"))
         if self.name == "sapi":
             return "sapi|%s|%s" % (p.get("voice_chime_sapi_voice"), p.get("voice_chime_sapi_rate"))
+        if self.name == "custom":
+            c = self._custom_cfg()
+            return "custom|%s|%s|%s|%s|%s|%.3f" % (
+                self._custom_url(c), c.get("model"), c.get("voice"),
+                c.get("response_format"), c.get("instructions") or "",
+                float(c.get("speed") or 1.0))
         return ""
 
     def describe(self) -> str:
@@ -121,6 +140,9 @@ class TtsBackend:
             "mimo": "小米 MiMo（%s）" % self.pet.get("voice_chime_mimo_voice", ""),
             "doubao": "豆包 2.0（%s）" % self.pet.get("voice_chime_doubao_speaker", ""),
             "sapi": "Windows 本地语音（%s）" % (self.pet.get("voice_chime_sapi_voice") or "自动"),
+            "custom": "自定义 TTS（%s｜%s）" % (
+                self._custom_cfg().get("model", ""),
+                self._custom_cfg().get("voice", "")),
         }.get(self.name, self.name)
 
     # ---------------------------------------------------------------- 合成
@@ -131,6 +153,7 @@ class TtsBackend:
             "mimo": self._mimo,
             "doubao": self._doubao,
             "sapi": self._sapi,
+            "custom": self._custom,
         }.get(self.name)
         if handler is None:
             raise TtsUnavailable("后端 %s 不支持整句渲染" % self.name)
@@ -271,3 +294,87 @@ class TtsBackend:
                 comtypes.CoUninitialize()
             except Exception:  # noqa: BLE001
                 pass
+
+    # ------------------------------------------------------- 自定义语音 API
+    def _custom_cfg(self) -> dict:
+        """`tts.custom`：其它 OpenAI 兼容 /audio/speech 服务的参数。"""
+        value = self.cfg.get("custom")
+        return value if isinstance(value, dict) else {}
+
+    @staticmethod
+    def _custom_url(c: dict) -> str:
+        endpoint = str(c.get("endpoint") or "").strip()
+        if endpoint:
+            return endpoint
+        base = str(c.get("base_url") or "https://api.openai.com/v1").strip()
+        path = str(c.get("path") if c.get("path") is not None
+                   else "/audio/speech").strip()
+        return base.rstrip("/") + ("/" + path.lstrip("/") if path else "")
+
+    def _custom_key(self, c: dict) -> str:
+        """优先级：环境变量 → 配置里的 api_key → 系统钥匙串。"""
+        env_name = str(c.get("api_key_env") or "PAOPAO_TTS_API_KEY").strip()
+        key = os.environ.get(env_name, "").strip() if env_name else ""
+        if key:
+            return key
+        key = str(c.get("api_key") or "").strip()
+        if key:
+            return key
+        return read_secret(SECRET_REFS["custom"])
+
+    def _custom(self, text: str, out_path: str) -> None:
+        """调用 OpenAI 兼容的 `/audio/speech`，响应写进 out_path。
+
+        这只是一个通用「其它语音 API」出口：服务端必须接受
+        `{"model","input","voice","response_format","speed"}` 这组字段；
+        不同厂商的差异用 `headers`、`base_url`/`path`（或完整 `endpoint`）
+        和模型/音色名来适配。API Key 只走请求头，不写日志。
+        """
+        c = self._custom_cfg()
+        url = self._custom_url(c)
+        if not url:
+            raise TtsUnavailable("自定义 TTS 没有配置 endpoint / base_url")
+        key = self._custom_key(c)
+        if not key:
+            raise TtsUnavailable("自定义 TTS 没有 API Key（设 PAOPAO_TTS_API_KEY 或 tts.custom.api_key）")
+        model = str(c.get("model") or "tts-1").strip()
+        voice = str(c.get("voice") or "alloy").strip()
+        fmt = str(c.get("response_format") or "mp3").strip()
+        body = {
+            "model": model,
+            "input": text,
+            "voice": voice,
+            "response_format": fmt,
+            "speed": float(c.get("speed") or 1.0),
+        }
+        instructions = str(c.get("instructions") or "").strip()
+        if instructions:
+            body["instructions"] = instructions
+        headers = {"Content-Type": "application/json", "Accept": "audio/*"}
+        auth_header = str(c.get("auth_header") or "Authorization").strip()
+        if auth_header:
+            scheme = str(c.get("auth_scheme")
+                         if c.get("auth_scheme") is not None else "Bearer").strip()
+            headers[auth_header] = ("%s %s" % (scheme, key)).strip()
+        extra = c.get("headers")
+        if isinstance(extra, dict):
+            for name, value in extra.items():
+                if str(name).strip():
+                    headers[str(name)] = str(value).replace("{api_key}", key)
+        req = urllib.request.Request(
+            url, data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
+            headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=float(c.get("timeout") or 120)) as resp:
+                raw = resp.read()
+        except urllib.error.HTTPError as exc:
+            detail = ""
+            try:
+                detail = exc.read().decode("utf-8", "replace")[:300]
+            except Exception:  # noqa: BLE001
+                pass
+            raise TtsUnavailable("自定义 TTS 返回 %s：%s" % (exc.code, detail)) from None
+        if not raw:
+            raise TtsUnavailable("自定义 TTS 没吐音频")
+        with open(out_path, "wb") as fh:
+            fh.write(raw)

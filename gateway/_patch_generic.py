@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import io
+import os
 
-P = r"D:\app1\paopao_pet_gateway\game_window.py"
+P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "game_window.py")
 s = io.open(P, encoding="utf-8").read()
 
 

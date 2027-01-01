@@ -665,10 +665,10 @@ class Collector:
 
     def __init__(self, cfg: dict):
         conf = cfg.get("lore") or {}
-        self.moegirl = bool((conf.get("moegirl") or {}).get("enabled", True))
+        self.moegirl = bool((conf.get("moegirl") or {}).get("enabled", False))
         self.moegirl_chars = int((conf.get("moegirl") or {}).get("max_chars", 12000))
         bili = conf.get("bili") or {}
-        self.bili_enabled = bool(bili.get("enabled", True))
+        self.bili_enabled = bool(bili.get("enabled", False))
         self.bili_videos = max(0, int(bili.get("videos", 2)))
         self.bili_chars = int(bili.get("max_chars", 2400))
         self.bili_timeout = float(bili.get("timeout", 150))
@@ -937,13 +937,13 @@ class Lore:
         conf = cfg.get("lore") or {}
         self.cfg = cfg
         self.gateway = gateway
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.base = os.path.join(APP_DIR, str(conf.get("dir") or "lore"))
         self.max_chunks = max(1, int(conf.get("max_chunks", 2)))
         self.budget = max(160, int(conf.get("budget_chars", 320)))
         self.stale_days = float(conf.get("stale_days", 60))
         self.refresh_days = float(conf.get("refresh_days", 30))
-        self.auto_learn = bool(conf.get("auto_learn", True))
+        self.auto_learn = bool(conf.get("auto_learn", False))
         self.progress_max_age = float((conf.get("progress") or {}).get("max_age_days", 7))
         # 总结用非推理模型：v4-flash 的思考 token 会把 1600 的输出预算吃光，正文只剩半截
         self.model = str(conf.get("model") or "deepseek-flash")
@@ -1258,7 +1258,7 @@ class LoreKeeper(threading.Thread):
         self.cfg = cfg
         self.gateway = gateway
         self.lore = lore
-        self.enabled = bool(conf.get("enabled", True)) and bool(conf.get("auto_learn", True))
+        self.enabled = bool(conf.get("enabled", False)) and bool(conf.get("auto_learn", False))
         self.poll = max(15.0, float(conf.get("poll_seconds", 45)))
         self.cooldown = float(conf.get("cooldown_minutes", 720)) * 60
         self.prebuild = bool(conf.get("prebuild", True))
@@ -1401,7 +1401,7 @@ class ProgressKeeper(threading.Thread):
         self.cfg = cfg
         self.gateway = gateway
         self.lore = lore
-        self.enabled = bool(conf.get("enabled", True)) and lore.enabled
+        self.enabled = bool(conf.get("enabled", False)) and lore.enabled
         self.minutes = max(5.0, float(conf.get("minutes", 30)))
         self.min_rows = max(1, int(conf.get("min_rows", 2)))
         self.window = float(conf.get("window_minutes", 40))

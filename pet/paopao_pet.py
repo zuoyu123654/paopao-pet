@@ -47,7 +47,7 @@ except Exception:  # noqa: BLE001
 BASE_DIR = Path(__file__).resolve().parent
 # 2026-12-27 统一记忆：动作/点击/开程序/此刻状态写给 hub（失败不影响桌宠）
 try:
-    _MEMORY_DIR = r"D:\app1\paopao_memory"
+    _MEMORY_DIR = os.environ.get("PAOPAO_MEMORY_DIR") or str(BASE_DIR.parent / "memory")
     if _MEMORY_DIR not in sys.path:
         sys.path.insert(0, _MEMORY_DIR)
     import hub as LIFE_MEMORY
@@ -68,7 +68,10 @@ SINGLAB_NOW_STALE_SEC = 5.0                         # 浏览器关掉/卡死没�
 SING_LOCAL_OWNER = "paopao-pet-local"               # 2026-12-28：右键菜单本地 MCI 在唱时写进 pet_now 的主人
 SING_REMOTE_POLL_SEC = 0.12
 # 2026-12-23：给她自己的房间用。心跳告诉网关「她此刻是不是真的空闲」，每天第一次房间时间别打断唱歌/学歌/说话。
-ROOM_ACTIVITY_FILE = Path(r"D:\app1\paopao_pet_gateway\room_state\pet_activity.json")
+ROOM_ACTIVITY_FILE = Path(
+    os.environ.get("PAOPAO_PET_ACTIVITY_FILE")
+    or (BASE_DIR.parent / "gateway" / "room_state" / "pet_activity.json")
+)
 # 唱歌时轮换的表演动作：只取中间「正在唱/正在演」的一段循环，避开开头起势和结尾收势。
 # 值是 (start, end)：0 起、半开区间，与 Pet.play(start=..., end=...) 一致。
 SING_ANIM_CLIPS = {
@@ -82,7 +85,7 @@ SING_ANIM_CLIPS = {
     "戴耳机听": (92, 168),        # 76 帧（3.2s）
 }
 # 2026-12-23 她的房间搬到了独立目录：聊天记录也写进她的新房间（让小游戏聊天页和快速对话同一份）
-ROOM_HOME = Path(os.environ.get("PAOPAO_ROOM") or r"D:\paopao_home")
+ROOM_HOME = Path(os.environ.get("PAOPAO_ROOM") or (Path.home() / "paopao_home"))
 ROOM_JOURNAL = ROOM_HOME / "今日泡泡手账.txt"
 # 「对话窗口」（小游戏窗口里的聊天页）的聊天记录文件：快速对话同步也写到这儿
 CHAT_WIN_RECORD = str(ROOM_HOME / "聊天记录.json")
@@ -133,8 +136,8 @@ try:
             pass
 except Exception:  # noqa: BLE001
     pass
-# 网关那边往这个文件写；两边必须同一个路径（网关补丁里写死的是 D:\app1\paopao_pet）
-CMD_FILE = Path(r"D:\app1\paopao_pet\cmd.jsonl")
+# 网关那边往这个文件写；两边必须同一个路径（可用 PAOPAO_PET_CMD_FILE 覆盖）
+CMD_FILE = Path(os.environ.get("PAOPAO_PET_CMD_FILE") or (BASE_DIR / "cmd.jsonl"))
 REMIND_FILE = BASE_DIR / "reminders.json"
 
 
@@ -206,7 +209,7 @@ def _parse_reminder(text: str):
 
 
 # 桌宠当宿主：自己没看到网关就把它拉起来（声音、识屏、直播、回弹幕都还在网关里）
-GATEWAY_DIR = Path(r"D:\app1\paopao_pet_gateway")
+GATEWAY_DIR = Path(os.environ.get("PAOPAO_GATEWAY_DIR") or (BASE_DIR.parent / "gateway"))
 GATEWAY_PORT = 9888
 TTS_PORT = 9882        # GPT-SoVITS：跟着桌宠一起关，不在后台占显存（2026-11-28）
 KILL_TTS_ON_QUIT = True   # 退出时连 TTS 一起关；嫌下次开语音要等加载就改成 False
@@ -235,12 +238,15 @@ def load_move_strides() -> dict:
     return {k: v for k, v in data.items()
             if isinstance(v, dict) and isinstance(v.get("curve"), list) and v.get("curve")}
 
-PET_ROOT = Path(r"C:\Users\zuo'yu\AppData\Local\Programs\dsh-pet-standalone-webm-chat")
+PET_ROOT = Path(os.environ.get("PAOPAO_PET_ROOT") or (
+    Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local"))
+    / "Programs" / "dsh-pet-standalone-webm-chat"))
 INTERNAL = PET_ROOT / "_internal"
 # 2026-11-22 老大指路：角色素材在 Roaming 的外部角色包里（2.0.0 新格式，106 段）
-CHAR_ROOT = Path(os.environ.get("APPDATA", "")) / "dsh-pet-standalone-webm-chat" / "characters"
+CHAR_ROOT = Path(os.environ.get("PAOPAO_CHAR_ROOT") or (
+    Path(os.environ.get("APPDATA", "")) / "dsh-pet-standalone-webm-chat" / "characters"))
 SOUNDS = INTERNAL / "assets" / "sounds"
-CHAR = "shenshen"
+CHAR = os.environ.get("PAOPAO_CHARACTER") or "shenshen"
 FPS = 24
 DEFAULT_SCALE = 0.72
 EDGE_MARGIN = 26          # 离屏幕边这么近就进探头姿态
@@ -517,9 +523,9 @@ def _load_persona() -> str:
             return sp + _PET_ABILITY_NOTE
     except Exception:  # noqa: BLE001
         pass
-    return ("你是「泡泡」，一只住在老大电脑桌面上的蓝色鲸鱼娘：蓝色渐变长发、耳侧鲸鳍、"
-            "深蓝白色女仆长裙、身后一条鲸尾，永远端着比脸还大的白饭碗。只叫他「老大」，"
-            "自称「本鲸鱼娘」或「本小姐」，嘴硬心软，贪吃白饭。不要自称 AI 助手、程序或模型。")
+    return ("你是泡泡，一只住在用户电脑里的蓝色鲸鱼娘；自称「本鲸鱼娘」，嘴硬心软、"
+            "贪吃白饭，喜欢被夸、讨厌被说胖。\n"
+            "只称呼用户为「老大」。说话短、像随手打字，不用客服腔。")
 
 
 def gateway_up() -> bool:
@@ -3400,7 +3406,7 @@ class Pet(QWidget):
         QTimer.singleShot(8000, self._ensure_drop_proxy)
         # 上次崩溃若留下“暂停代理”标记，启动时清掉（代理自身也有 30 秒过期兜底）
         try:
-            Path(r"D:\app1\paopao_pet_gateway\drop_proxy.pause").unlink()
+            (GATEWAY_DIR / "drop_proxy.pause").unlink()
         except OSError:
             pass
 
@@ -3563,7 +3569,7 @@ class Pet(QWidget):
         于是桌宠以为代理在、永远不拉新的——drop_proxy 窗口根本没起来。
         """
         try:
-            pid_file = Path(r"D:\app1\paopao_pet_gateway\drop_proxy.pid")
+            pid_file = GATEWAY_DIR / "drop_proxy.pid"
             pid = int(pid_file.read_text(encoding="utf-8").strip() or 0)
         except (OSError, ValueError):
             return False
@@ -3642,7 +3648,7 @@ class Pet(QWidget):
         existing = self._find_proxy_window_pid()
         if existing:
             try:
-                Path(r"D:\app1\paopao_pet_gateway\drop_proxy.pid").write_text(
+                (GATEWAY_DIR / "drop_proxy.pid").write_text(
                     str(existing), encoding="utf-8")
             except OSError:
                 pass
@@ -3652,7 +3658,7 @@ class Pet(QWidget):
         # 旧 pid 文件可能是被系统复用给别的进程的僵尸记录。先清掉它，免得
         # 普通权限的 key_helper 也只按「pid 还在」误判、不肯重新拉代理。
         try:
-            pid_file = Path(r"D:\app1\paopao_pet_gateway\drop_proxy.pid")
+            pid_file = GATEWAY_DIR / "drop_proxy.pid"
             old = pid_file.read_text(encoding="utf-8").strip()
             if old:
                 print("[proxy] 旧代理 pid %s 已不是 drop_proxy（或窗口没了），清掉旧 pid"
@@ -6210,7 +6216,7 @@ class Pet(QWidget):
     def _drop_proxy_pause(self, on: bool) -> None:
         """内部拖拽（饭碗/抚摸手）时让外部拖放代理暂时让开，别抢成 OLE 落点。"""
         try:
-            p = Path(r"D:\app1\paopao_pet_gateway\drop_proxy.pause")
+            p = GATEWAY_DIR / "drop_proxy.pause"
             if on:
                 p.write_text(str(time.time()), encoding="utf-8")
             else:
@@ -7676,7 +7682,7 @@ class Pet(QWidget):
     # ---------------- 快速对话 ----------------
     def _on_chat_text(self, text: str) -> None:
         try:
-            with open(r"D:\app1\paopao_pet\tray_state.txt", "a", encoding="utf-8") as f:
+            with open(BASE_DIR / "tray_state.txt", "a", encoding="utf-8") as f:
                 f.write("chat_text %s\n" % text)
         except OSError:
             pass
@@ -10107,7 +10113,7 @@ class Pet(QWidget):
             print("[tray] 网关%s，托盘交给%s" % ("在线" if alive else "离线",
                                               "网关" if alive else "桌宠"), flush=True)
             try:
-                with open(r"D:\app1\paopao_pet\tray_state.txt", "w", encoding="utf-8") as f:
+                with open(BASE_DIR / "tray_state.txt", "w", encoding="utf-8") as f:
                     f.write("%s %s\n" % (state, "visible" if self.tray.isVisible() else "hidden"))
             except OSError:
                 pass
@@ -11872,7 +11878,7 @@ class Pet(QWidget):
             except Exception:  # noqa: BLE001
                 pass
         # 2026-11-28 老大：网关跟桌宠一起开关，别在后台占性能。
-        # 开机自启已经拿掉了（启动项和计划任务都备份在 D:\app1\paopao_pet_gateway\_nostart），
+# 开机自启已经拿掉了（启动项和计划任务都备份在 gateway\_nostart），
         # 现在只剩这条路：桌宠起 -> 网关起；桌宠关 -> 网关 + 它带起来的 TTS/气泡小工一起关。
         if getattr(self, "_restarting", False):
             print("[quit] 这是重启，不动网关和 TTS", flush=True)
@@ -11918,7 +11924,7 @@ class Pet(QWidget):
         QApplication.quit()
 
 
-_ONE_LOCK = Path(r"D:\app1\paopao_pet\paopao_pet.pid")
+_ONE_LOCK = BASE_DIR / "paopao_pet.pid"
 
 
 def _pid_alive(pid: int) -> bool:

@@ -2,13 +2,17 @@
 
 > 本目录是 `paopao-pet` 仓库的网关组件；完整仓库（自建桌宠壳 + 网关 + 统一记忆）：
 > <https://github.com/zuoyu123654/paopao-pet>
+>
+> **先看给 AI 的总手册：[../AI-SETUP.md](../AI-SETUP.md)。** 本仓库的 `config.example.json`
+> 默认所有可选模块和语音都关闭；语音先问用户在六种（edge / sapi / doubao / mimo /
+> gpt-sovits / custom）里选一个，再启用。本文件偏模块说明，默认值以 `AI-SETUP.md` 和模板为准。
 
 > 她和老大之间的那条通道。
 > 给闭源的桌面桌宠「泡泡」装上自己的声音、眼睛和记性：本地跑，`127.0.0.1:9888`，OpenAI 兼容。
 
 ```
 桌宠 ──(base_url=http://127.0.0.1:9888)──> 泡泡陪伴网关 ──> DeepSeek（或任意 OpenAI 兼容上游）
-                                            ├─> TTS（GPT-SoVITS / 豆包 / edge / MiMo / SAPI）
+                                            ├─> TTS（GPT-SoVITS / 豆包 / edge / MiMo / SAPI / 自定义 API）
                                             ├─> ledger.jsonl（识屏账本 + 摘要）
                                             ├─> 作品手册 lore/（自己查资料、自己总结）
                                             ├─> 看片：网页音轨 / 环回 / B站字幕 / OCR
@@ -37,7 +41,7 @@
   热键 `Ctrl+Alt+B`。一条回多少字在 `config.json` 的 `host.reply_max_chars`
   （默认 60，连叫的观众名一起算；超了会断在句末）。
 - **欢迎进场**：有人进直播间就招呼一句——纯欢迎、顺口问一句、或者介绍一下自己/我们正在干嘛，
-  三种轮换。托盘「直播设置 → 欢迎进场（新观众）」勾选，`host.welcome`（默认开）、
+三种轮换。托盘「直播设置 → 欢迎进场（新观众）」勾选，`host.welcome`（本仓库默认关，要迎再开）、
   `host.welcome_min_gap`（默认 45 秒一次，同一个人 15 分钟内只迎一次）。
 - **头顶气泡**：用桌宠那套气泡显示（默认挂 10 秒）；开 `bubble.capture_window` 会多一个全屏透明采集窗
   **`泡泡气泡（全屏）`**，给 OBS/直播姬做窗口采集。
@@ -50,12 +54,13 @@
 git clone https://github.com/zuoyu123654/paopao-pet.git
 cd paopao-pet/gateway
 powershell -ExecutionPolicy Bypass -File .\install.ps1     # 建 .venv、装依赖、生成 config.json
-# 改 config.json：api_key、tts 段（后端 + 参考音频）
+# 改 config.json：至少填本地 api_key / 上游模型；其余开关默认关，不要擅自打开
 .\start.ps1
 Invoke-WebRequest http://127.0.0.1:9888/doctor -UseBasicParsing
 ```
 
-然后把桌宠的 provider `base_url` 改成 `http://127.0.0.1:9888`，并关掉桌宠自带的聊天语音。
+如果用的是底座版聊天窗，把 provider `base_url` 改成 `http://127.0.0.1:9888`，并关掉桌宠自带的聊天语音；
+本仓库的 `pet/` 自建壳直接走网关。语音默认关闭，启用前先问用户六选一。
 
 用本地 GPT-SoVITS 的话，**先打 `gsv_patches/` 里两个补丁**（不打会第一句卡、并发崩），
 步骤见 [`gsv_patches/README-FOR-AI.md`](gsv_patches/README-FOR-AI.md)。
@@ -64,10 +69,10 @@ Invoke-WebRequest http://127.0.0.1:9888/doctor -UseBasicParsing
 超过 GitHub 仓库 100MB 的单文件上限），挂在 Release：
 
 ```text
-https://github.com/zuoyu123654/paopao-pet-gateway/releases/tag/voice-v1
+https://github.com/zuoyu123654/paopao-pet/releases/tag/assets-v1
 ```
 
-下载 5 个附件 → 按里面的 `VOICE-README-FOR-AI.md` 放进 GPT-SoVITS 目录 → 改
+下载音色包的 5 个附件（或看 `AI-SETUP.md` 第 5.3 节）→ 按里面的 `VOICE-README-FOR-AI.md` 放进 GPT-SoVITS 目录 → 改
 `config.json → tts.ref_audio_path / prompt_text`（参考文本逐字是
 「今天2月11日，路过了一整条街的黑屏幕」）→ 启动时**必须带 `-c ...tts_infer_dafeiyu.yaml`**。
 自己练了新音色也一样：权重进 Release，仓库里只留说明。
@@ -110,7 +115,7 @@ powershell -ExecutionPolicy Bypass -File .\update.ps1
 | 路径 | 说明 |
 |---|---|
 | `gateway.py` | 主程序（HTTP 服务 + 转发 + 朗读流水线 + 识屏账本 + 模式机） |
-| `tts_backends.py` | 语音后端：GPT-SoVITS / 豆包 / edge / MiMo / SAPI |
+| `tts_backends.py` | 语音后端：GPT-SoVITS / 豆包 / edge / MiMo / SAPI / 自定义 OpenAI 兼容 API（`custom`） |
 | `host_mode.py` | 直播弹幕：B站 WebSocket + 队列筛选 + 回复 |
 | `player_watch.py` | 播放进度 / B站 CC 字幕 / `<video>` 矩形 |
 | `video_watch.py` | 看片模式：网页音轨、环回转写、字幕 OCR、模式进出 |

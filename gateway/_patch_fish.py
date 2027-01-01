@@ -5,9 +5,10 @@
 from __future__ import annotations
 
 import io
+import os
 
 # ---------------- 1) boardgames：GoFish 规则 ----------------
-B = r"D:\app1\paopao_pet_gateway\boardgames.py"
+B = os.path.join(os.path.dirname(os.path.abspath(__file__)), "boardgames.py")
 b = io.open(B, encoding="utf-8").read()
 
 GF = '''
@@ -180,7 +181,7 @@ io.open(B, "w", encoding="utf-8").write(b)
 print("GoFish added")
 
 # ---------------- 2) game_window：拿掉翻牌配对，接上钓鱼 ----------------
-G = r"D:\app1\paopao_pet_gateway\game_window.py"
+G = os.path.join(os.path.dirname(os.path.abspath(__file__)), "game_window.py")
 s = io.open(G, encoding="utf-8").read()
 s = s.replace('    ("棋牌游戏", (("ttt", "井字棋"), ("gomoku", "五子棋"), ("mem", "翻牌配对"))),',
               '    ("棋牌游戏", (("ttt", "井字棋"), ("gomoku", "五子棋"), ("fish", "钓鱼"))),', 1)

@@ -177,7 +177,7 @@ class VoiceMode(threading.Thread):
         self.cfg = cfg
         self.conf = conf
         self.gateway = gateway
-        self.enabled = bool(conf.get("enabled", True))
+        self.enabled = bool(conf.get("enabled", False))
         self.mode = str(conf.get("mode", "ptt")).lower()      # off / ptt / call
         self.hotkey = str(conf.get("hotkey", "ctrl+alt+v")).lower()
         self.vad_silence = float(conf.get("vad_silence", 1.2))

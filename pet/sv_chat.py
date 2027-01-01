@@ -29,7 +29,8 @@ import star_note_freshness as NOTE_FRESH
 BASE = Path(__file__).resolve().parent
 # 2026-12-27 统一记忆：和娜洛聊的也会进同一本经历，她去别处说话也带着老大的近况
 try:
-    _MEMORY_DIR = r"D:\app1\paopao_memory"
+    _MEMORY_DIR = os.environ.get("PAOPAO_MEMORY_DIR") or os.path.abspath(
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "memory"))
     if _MEMORY_DIR not in sys.path:
         sys.path.insert(0, _MEMORY_DIR)
     import hub as LIFE_MEMORY
