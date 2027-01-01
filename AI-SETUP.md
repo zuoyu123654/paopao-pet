@@ -16,6 +16,9 @@
 5. **不要装错底座。** 桌宠底座用 [MerZlin/dsh-pet-indesktop](https://github.com/MerZlin/dsh-pet-indesktop) 的 **v4.4.0** 经典版
    `dsh-pet-standalone-webm-chat`。不要装 v5.x PetCore；目录、配置键和角色包格式都不一样。
 
+> 模板里仍可能出现少量 `true`（如 `vision.fallback_to_chat`、`tts.streaming_first`、`watch_focus`），
+> 那是底层回退/质量参数，不是功能总开关。**可选模块总开关、语音、主动行为默认都是关的。**
+
 ## 1. 这里有什么
 
 | 目录 | 作用 |
